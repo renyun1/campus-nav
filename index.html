@@ -694,6 +694,29 @@
   document.addEventListener("click", () => setTimeout(addTags, 60));
 })();
 </script>
+<script>
+(function(){
+  // 1. 删除右边重复的卡片（按链接去重）
+  const seen = new Set();
+  document.querySelectorAll("#cardGrid a.card").forEach(a => {
+    const key = (a.getAttribute("href") || a.textContent).trim();
+    if (seen.has(key)) a.remove();
+    else seen.add(key);
+  });
+
+  // 2. 删除左边重复的分类按钮，只留一个
+  const smeBtns = document.querySelectorAll('#sidebar .cat-btn[data-cat="sme"]');
+  smeBtns.forEach((b, i) => { if (i > 0) b.remove(); });
+
+  // 3. 重新统计数量并刷新显示
+  const total = document.querySelectorAll("#cardGrid a.card").length;
+  const smeCount = document.querySelectorAll('#cardGrid a.card[data-cat="sme"]').length;
+  const allBadge = document.getElementById("count-all");
+  const smeBadge = document.querySelector('#sidebar .cat-btn[data-cat="sme"] .badge');
+  if (allBadge) allBadge.textContent = total;
+  if (smeBadge) smeBadge.textContent = smeCount;
+})();
+</script>
 </body>
 </html>
 <script src="./ai-widget.js"></script>
