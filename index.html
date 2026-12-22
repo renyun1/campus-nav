@@ -197,6 +197,7 @@
     <button class="cat-btn" data-cat="arts">文科 / 传媒 / 出版 <span class="badge" id="count-arts">0</span></button>
     <button class="cat-btn" data-cat="fin">银行 / 金融（不限专业） <span class="badge" id="count-fin">0</span></button>
     <button class="cat-btn" data-cat="general">综合 / 央企兜底 <span class="badge" id="count-general">0</span></button>
+    <button class="cat-btn" data-cat="sme">中小企业 / 专精特新 <span class="badge" id="count-sme">0</span></button>
   </aside>
 
   <main>
@@ -383,6 +384,37 @@
         <div class="note">央企国企直招，综合岗位多</div>
         <span class="url">ciicscjob.com</span>
       </a>
+      <!-- 中小企业 / 专精特新（官方安全入口） -->
+<a class="card" data-cat="sme" href="https://brzp.chinasme.cn/" target="_blank">
+  <div class="name">全国中小企业百日招聘（工信部）</div>
+  <div class="note">官方平台 · 专精特新企业集中 · 本科岗位多 · 无中介</div>
+  <span class="url">brzp.chinasme.cn</span>
+</a>
+<a class="card" data-cat="sme" href="https://huicecom.zhiye.com/Campus" target="_blank">
+  <div class="name">慧策（掌上先机）· 独角兽</div>
+  <div class="note">本科起、不限专业 · 销售/实施/测试/职能管培 · 全国多城市</div>
+  <span class="url">huicecom.zhiye.com/Campus</span>
+</a>
+<a class="card" data-cat="sme" href="https://siglent.zhiye.com/campus/jobs" target="_blank">
+  <div class="name">鼎阳科技 · 专精特新小巨人</div>
+  <div class="note">测试/应用/硬件岗明确本科可投 · 电子/通信/自动化</div>
+  <span class="url">siglent.zhiye.com/campus/jobs</span>
+</a>
+<a class="card" data-cat="sme" href="https://www.hanon.com.cn/" target="_blank">
+  <div class="name">海能技术 · 分析仪器小巨人</div>
+  <div class="note">食品/制药/环境方向 · 本科可投 · 官网招聘入口</div>
+  <span class="url">hanon.com.cn</span>
+</a>
+<a class="card" data-cat="sme" href="http://www.injet.cn/" target="_blank">
+  <div class="name">英杰电气 · 制造业单项冠军</div>
+  <div class="note">供应链/质量/生产管理培训生 · 本科起 · 官网投递</div>
+  <span class="url">injet.cn</span>
+</a>
+<a class="card" data-cat="sme" href="https://www.zkml.com/" target="_blank">
+  <div class="name">中科美菱 · 低温科技</div>
+  <div class="note">销售工程师/海外销售 · 本科及以上 · 理工类友好</div>
+  <span class="url">zkml.com</span>
+</a>
 
     </div>
     <div class="empty" id="emptyState">没有找到匹配的公司或专业，换个关键词试试</div>
@@ -398,7 +430,8 @@
     food: "酿酒 / 食品 / 饮料",
     arts: "文科 / 传媒 / 出版",
     fin: "银行 / 金融（不限专业）",
-    general: "综合 / 央企兜底"
+    general: "综合 / 央企兜底",
+    sme: "中小企业 / 专精特新"
   };
 
   const guides = {
@@ -538,6 +571,128 @@
 
   searchInput.addEventListener("input", renderCards);
   renderAll();
+</script>
+<script>
+(function(){
+  const sidebar = document.getElementById("sidebar");
+  const cardGrid = document.getElementById("cardGrid");
+  if (!sidebar || !cardGrid) return;
+
+  // 1. 加中小企业分类按钮
+  sidebar.insertAdjacentHTML("beforeend", `<button class="cat-btn" data-cat="sme">中小企业 / 专精特新 <span class="badge" id="count-sme">0</span></button>`);
+
+  const smeCards = [
+    { href:"https://brzp.chinasme.cn/", name:"全国中小企业百日招聘（工信部）", note:"官方平台 · 专精特新集中 · 本科岗位多 · 无中介" },
+    { href:"https://www.ncss.cn", name:"国家大学生就业服务平台（教育部）", note:"官方审核企业 · 中小企业与国企岗位汇总" },
+    { href:"https://huicecom.zhiye.com/Campus", name:"慧策（掌上先机）· 独角兽", note:"本科起、不限专业 · 销售/实施/测试/职能管培" },
+    { href:"https://siglent.zhiye.com/campus/jobs", name:"鼎阳科技 · 专精特新小巨人", note:"测试/应用/硬件岗明确本科可投 · 电子通信自动化" },
+    { href:"https://www.hanon.com.cn/", name:"海能技术 · 分析仪器小巨人", note:"食品/制药/环境方向 · 本科可投 · 官网招聘" },
+    { href:"http://www.injet.cn/", name:"英杰电气 · 制造业单项冠军", note:"供应链/质量/生产管理培训生 · 本科起 · 官网投递" },
+    { href:"https://www.zkml.com/", name:"中科美菱 · 低温科技", note:"销售工程师/海外销售 · 本科及以上 · 理工友好" }
+  ];
+
+  const newCards = [];
+  smeCards.forEach(item => {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.dataset.cat = "sme";
+    a.href = item.href;
+    a.target = "_blank";
+    const host = item.href.replace(/^https?:\/\//,"").split("/")[0];
+    a.innerHTML = `<div class="name">${item.name}</div><div class="note">${item.note}</div><span class="url">${host}</span>`;
+    cardGrid.appendChild(a);
+    newCards.push(a);
+  });
+
+  if (typeof cards !== "undefined" && Array.isArray(cards)) cards.push(...newCards);
+  const countSme = document.getElementById("count-sme");
+  if (countSme) countSme.textContent = smeCards.length;
+  const countAll = document.getElementById("count-all");
+  if (countAll && typeof cards !== "undefined") countAll.textContent = cards.length;
+
+  if (typeof catNames !== "undefined") catNames.sme = "中小企业 / 专精特新";
+  if (typeof guides !== "undefined") {
+    guides.sme = {
+      title: "中小企业 / 专精特新 · 校招指南与防骗提醒",
+      content: `<p><strong>时间线</strong>：秋招 9–11 月、春招 3–4 月，中小企业滚动招聘多，部分全年可投。</p>
+      <p><strong>学历与院校</strong>：公办本科/对口双非为主力，大量岗位本科可投；更看专业匹配和实操经历，不卡名校。</p>
+      <p><strong>防骗红线</strong>：只从工信部专区、教育部平台、企业官网进入；凡要求交培训费、押金、培训贷、付费内推、承诺“零门槛高薪”的，一律是骗局。</p>`,
+      metrics: [
+        { label:"院校层次（中小企业参考）", high:15, mid:65, low:20, highLabel:"985/211：约15%", midLabel:"公办本科/双非：约65%", lowLabel:"其他：约20%", note:"普通公办本科是对口主力，专业和实习比学校名头更重要。" },
+        { label:"学历结构（典型岗位）", high:70, mid:25, low:5, highLabel:"本科：约70%", midLabel:"硕士：约25%", lowLabel:"博士：约5%", note:"测试、实施、工艺、质量、销售、职能管培大量招本科。" }
+      ]
+    };
+  }
+
+  const smeBtn = sidebar.querySelector('[data-cat="sme"]');
+  if (smeBtn) {
+    smeBtn.addEventListener("click", () => {
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      smeBtn.classList.add("active");
+      if (typeof activeCat !== "undefined") activeCat = "sme";
+      if (typeof renderAll === "function") renderAll();
+    });
+  }
+
+  // 2. 投递状态标签
+  const KEY = "campus_apply_status_v1";
+  let statusMap = {};
+  try { statusMap = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  const STATES = ["未投递","已投递","笔试","面试","Offer"];
+  const save = () => localStorage.setItem(KEY, JSON.stringify(statusMap));
+
+  function addTags(){
+    document.querySelectorAll("a.card").forEach(card => {
+      if (card.querySelector(".apply-tag")) return;
+      const href = card.getAttribute("href") || "";
+      const name = card.querySelector(".name")?.textContent.trim() || href;
+      const key = href + "|" + name;
+      const tag = document.createElement("span");
+      tag.className = "apply-tag";
+      tag.textContent = statusMap[key] || "未投递";
+      tag.style.cssText = "display:inline-block;margin-top:8px;margin-left:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:#e2e8f0;color:#334155;cursor:pointer;";
+      tag.onclick = e => {
+        e.preventDefault(); e.stopPropagation();
+        const now = statusMap[key] || "未投递";
+        const next = STATES[(STATES.indexOf(now) + 1) % STATES.length];
+        statusMap[key] = next; tag.textContent = next; save();
+      };
+      card.appendChild(tag);
+    });
+  }
+
+  // 3. 导出/重置按钮
+  const box = document.querySelector(".search-box");
+  if (box && !document.getElementById("applyTools")) {
+    const wrap = document.createElement("div");
+    wrap.id = "applyTools";
+    wrap.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;align-items:center;";
+    wrap.innerHTML = `<button id="exportApply" style="padding:9px 12px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;cursor:pointer;font-size:13px;">导出投递记录</button>
+    <button id="resetApply" style="padding:9px 12px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;cursor:pointer;font-size:13px;">重置状态</button>`;
+    box.parentNode.insertBefore(wrap, box.nextSibling);
+
+    document.getElementById("exportApply").onclick = () => {
+      const rows = [["公司/入口","链接","状态"]];
+      document.querySelectorAll("a.card").forEach(c => {
+        const href = c.getAttribute("href") || "";
+        const name = c.querySelector(".name")?.textContent.trim() || "";
+        rows.push([name, href, statusMap[href + "|" + name] || "未投递"]);
+      });
+      const csv = "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"}));
+      a.download = "校招投递记录.csv"; a.click();
+    };
+    document.getElementById("resetApply").onclick = () => {
+      if (!confirm("确定清空所有投递状态？")) return;
+      statusMap = {}; save();
+      document.querySelectorAll(".apply-tag").forEach(t => t.textContent = "未投递");
+    };
+  }
+
+  addTags();
+  document.addEventListener("click", () => setTimeout(addTags, 60));
+})();
 </script>
 </body>
 </html>
