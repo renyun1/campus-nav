@@ -44,6 +44,7 @@
   .hint { font-size:11px; color:var(--muted); line-height:1.5; }
   @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
   @media print {
+    #awFab,#awWin{display:none!important;}
     body { background:#fff; }
     .topbar,.panel,.ai-box,.preview-actions { display:none !important; }
     .layout { display:block; margin:0; padding:0; max-width:none; }
