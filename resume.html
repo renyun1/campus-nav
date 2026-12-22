@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校招简历 AI 优化与制作工具</title>
+<style>
+  :root { --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --primary:#2563eb; --primary-light:#eff6ff; --border:#e2e8f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); }
+  .topbar { background:var(--card); border-bottom:1px solid var(--border); padding:14px 20px; position:sticky; top:0; z-index:20; }
+  .topbar-inner { max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+  .title { font-size:18px; font-weight:700; }
+  .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button,.btn-link { border:1px solid var(--border); background:#fff; color:var(--text); padding:8px 12px; border-radius:9px; font-size:13px; cursor:pointer; text-decoration:none; }
+  button:hover,.btn-link:hover { border-color:var(--primary); color:var(--primary); }
+  button.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+  button.active-mode { background:var(--primary-light); color:var(--primary); border-color:var(--primary); font-weight:600; }
+  .layout { max-width:1200px; margin:18px auto; padding:0 20px; display:grid; grid-template-columns:1fr 1.05fr; gap:18px; align-items:start; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
+  .panel h2 { font-size:15px; margin:0 0 12px; }
+  .field { margin-bottom:10px; }
+  .field label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; font-weight:600; }
+  .field input,.field select,.field textarea { width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:9px; font-size:13px; font-family:inherit; background:#f8fafc; outline:none; }
+  .field input:focus,.field select:focus,.field textarea:focus { border-color:var(--primary); background:#fff; }
+  .field textarea { min-height:88px; resize:vertical; line-height:1.6; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ai-box { background:#fefce8; border:1px solid #fde68a; border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:13px; line-height:1.6; }
+  .score { font-size:28px; font-weight:800; color:var(--primary); }
+  .tips { margin:8px 0 0; padding-left:18px; color:#78350f; }
+  .tips li { margin-bottom:4px; }
+  .tag { display:inline-block; font-size:11px; padding:2px 7px; border-radius:999px; background:#e2e8f0; color:#475569; margin:2px 4px 2px 0; }
+  .tag.ok { background:#dcfce7; color:#166534; }
+  .tag.bad { background:#fee2e2; color:#991b1b; }
+  .preview-wrap { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; }
+  .resume-paper { background:#fff; color:#111; padding:22px 24px; border:1px solid #e5e7eb; border-radius:6px; min-height:720px; }
+  .resume-paper h1 { font-size:22px; margin:0 0 4px; }
+  .resume-meta { font-size:12px; color:#555; margin-bottom:12px; }
+  .resume-section { margin-top:14px; }
+  .resume-section h3 { font-size:14px; border-bottom:1.5px solid #111; padding-bottom:4px; margin:0 0 8px; }
+  .resume-section p,.resume-section li { font-size:12.5px; line-height:1.65; margin:3px 0; }
+  .resume-section ul { padding-left:18px; margin:4px 0; }
+  .hint { font-size:11px; color:var(--muted); line-height:1.5; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+  @media print {
+    body { background:#fff; }
+    .topbar,.panel,.ai-box,.preview-actions { display:none !important; }
+    .layout { display:block; margin:0; padding:0; max-width:none; }
+    .preview-wrap { border:none; padding:0; }
+    .resume-paper { border:none; padding:0; min-height:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="title">校招简历 AI 优化与制作工具</div>
+      <div class="sub">支持手动编辑 / AI 辅助优化 · 本地自动保存 · 一键打印导出 PDF</div>
+    </div>
+    <div class="actions">
+      <a class="btn-link" href="./index.html">← 返回校招导航</a>
+      <button id="modeManual">手动编辑模式</button>
+      <button id="modeAI" class="active-mode">AI 辅助模式</button>
+      <button id="btnSample">填入示例</button>
+      <button id="btnPrint" class="primary">打印 / 导出 PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="panel">
+    <h2>简历内容编辑</h2>
+    <div class="row2">
+      <div class="field"><label>姓名</label><input id="fName" placeholder="张三"></div>
+      <div class="field"><label>求职方向</label><input id="fTarget" placeholder="后端开发 / 财务 / 机械设计"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>电话</label><input id="fPhone" placeholder="138xxxxxxxx"></div>
+      <div class="field"><label>邮箱</label><input id="fEmail" placeholder="xxx@qq.com"></div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label>目标行业（用于 AI 关键词匹配）</label>
+        <select id="fIndustry">
+          <option value="cs">计算机 / 互联网</option>
+          <option value="mech">机械 / 制造 / 重工</option>
+          <option value="med">医疗 / 医药 / 器械</option>
+          <option value="food">酿酒 / 食品 / 饮料</option>
+          <option value="arts">文科 / 传媒 / 出版</option>
+          <option value="fin">银行 / 金融</option>
+          <option value="general">综合 / 央企国企</option>
+        </select>
+      </div>
+      <div class="field"><label>学历</label><input id="fDegree" placeholder="本科 / 硕士 / 博士"></div>
+    </div>
+    <div class="field"><label>学校与专业</label><input id="fEdu" placeholder="某某大学 · 计算机科学与技术 · 2022.09-2026.06"></div>
+    <div class="field"><label>实习 / 项目 / 科研经历（每行一条）</label><textarea id="fExp" placeholder="负责XX模块开发，优化接口响应时间...&#10;参与XX项目，完成XX工作..."></textarea></div>
+    <div class="field"><label>校园经历 / 技能 / 证书</label><textarea id="fSkill" placeholder="CET-6、计算机二级、奖学金、学生干部经历、专业技能等"></textarea></div>
+  </div>
+  <script src="./ai-widget.js"></script>
