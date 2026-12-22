@@ -3,55 +3,541 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>校招大厂直投导航</title>
+<title>应届生校招大厂直投导航 · 分专业版</title>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #fafafa; color: #222; }
-  h1 { font-size: 22px; margin-bottom: 4px; }
-  .sub { color: #666; font-size: 14px; margin-bottom: 28px; }
-  .grid { display: grid; gap: 10px; }
-  a.card { display: block; padding: 14px 16px; background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; text-decoration: none; color: #222; transition: border-color .15s; }
-  a.card:hover { border-color: #2563eb; }
-  .name { font-weight: 600; font-size: 15px; }
-  .note { font-size: 12px; color: #888; margin-top: 2px; }
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --border: #e2e8f0;
+    --guide-bg: #fefce8;
+    --guide-border: #fde68a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h1 { font-size: 20px; margin: 0; }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .search-box { position: relative; width: 320px; max-width: 100%; }
+  .search-box input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    background: #f8fafc;
+  }
+  .search-box input:focus { border-color: var(--primary); background: #fff; }
+  .layout {
+    max-width: 1120px;
+    margin: 22px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  aside {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    position: sticky;
+    top: 92px;
+  }
+  .aside-title {
+    font-size: 12px; color: var(--muted); padding: 6px 10px 10px; font-weight: 600;
+  }
+  .cat-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s;
+  }
+  .cat-btn:hover { background: #f8fafc; }
+  .cat-btn.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+  .badge {
+    font-size: 11px; background: #e2e8f0; color: #475569; padding: 1px 7px; border-radius: 999px;
+  }
+  .cat-btn.active .badge { background: var(--primary); color: #fff; }
+    .main-head {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;
+  }
+  .main-head h2 { font-size: 17px; margin: 0; }
+  .main-head span { font-size: 12px; color: var(--muted); }
+  .guide-panel {
+    background: var(--guide-bg);
+    border: 1px solid var(--guide-border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .guide-panel h3 {
+    margin: 0 0 8px; font-size: 14px; color: #92400e; display: flex; align-items: center; gap: 6px;
+  }
+  .guide-panel p { margin: 4px 0; }
+  .guide-panel strong { color: #78350f; }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .metric-card {
+    background: #fff;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .metric-label {
+    font-size: 12px; color: #92400e; font-weight: 600; margin-bottom: 6px;
+  }
+  .metric-bar {
+    height: 8px; background: #fef3c7; border-radius: 999px; overflow: hidden; display: flex; margin-bottom: 6px;
+  }
+  .metric-seg { height: 100%; }
+  .metric-seg.high { background: #dc2626; }
+  .metric-seg.mid { background: #f59e0b; }
+  .metric-seg.low { background: #10b981; }
+  .metric-note { font-size: 11px; color: #57534e; line-height: 1.5; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  a.card {
+    display: block;
+    padding: 15px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  a.card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, .08);
+    transform: translateY(-1px);
+  }
+  .name { font-weight: 600; font-size: 15px; margin-bottom: 5px; }
+  .note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .url { font-size: 11px; color: var(--primary); margin-top: 8px; display: inline-block; }
+  .empty {
+    display: none; text-align: center; padding: 40px 20px; color: var(--muted);
+    background: var(--card); border: 1px dashed var(--border); border-radius: 12px;
+  }
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; display: flex; overflow-x: auto; gap: 6px; padding: 8px; }
+    .aside-title { display: none; }
+    .cat-btn { width: auto; white-space: nowrap; margin-bottom: 0; gap: 6px; }
+  }
 </style>
 </head>
 <body>
-  <h1>校招大厂直投导航</h1>
-  <p class="sub">官方校招入口 · 应届生直接投递</p>
 
-  <div class="grid">
-    <a class="card" href="https://join.qq.com/" target="_blank">
-      <div class="name">腾讯校招</div>
-      <div class="note">join.qq.com</div>
-    </a>
-    <a class="card" href="https://campus.alibaba.com/" target="_blank">
-      <div class="name">阿里巴巴校招</div>
-      <div class="note">campus.alibaba.com</div>
-    </a>
-    <a class="card" href="https://jobs.bytedance.com/campus" target="_blank">
-      <div class="name">字节跳动校招</div>
-      <div class="note">jobs.bytedance.com/campus</div>
-    </a>
-    <a class="card" href="https://talent.baidu.com/jobs/" target="_blank">
-      <div class="name">百度校招</div>
-      <div class="note">talent.baidu.com/jobs</div>
-    </a>
-    <a class="card" href="https://career.huawei.com/" target="_blank">
-      <div class="name">华为招聘</div>
-      <div class="note">career.huawei.com</div>
-    </a>
-    <a class="card" href="https://www.iguopin.com/" target="_blank">
-      <div class="name">国聘网（央企国企）</div>
-      <div class="note">iguopin.com</div>
-    </a>
-    <a class="card" href="https://job.ncss.cn/" target="_blank">
-      <div class="name">国家大学生就业服务平台</div>
-      <div class="note">job.ncss.cn</div>
-    </a>
-    <a class="card" href="https://campus.chinahr.com/" target="_blank">
-      <div class="name">中国银行校招</div>
-      <div class="note">campus.chinahr.com</div>
-    </a>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>应届生校招大厂直投通道</h1>
+      <div class="sub">选左侧专业板块 → 看校招指南与院校/学历指标 → 点公司直达官网</div>
+    </div>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="搜索公司、专业，如：腾讯 / 医疗 / 文科 / 银行">
+    </div>
   </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="aside-title">按专业/行业分类</div>
+    <button class="cat-btn active" data-cat="all">全部入口 <span class="badge" id="count-all">0</span></button>
+    <button class="cat-btn" data-cat="cs">计算机 / 互联网 <span class="badge" id="count-cs">0</span></button>
+    <button class="cat-btn" data-cat="mech">机械 / 制造 / 重工 <span class="badge" id="count-mech">0</span></button>
+    <button class="cat-btn" data-cat="med">医疗 / 医药 / 器械 <span class="badge" id="count-med">0</span></button>
+    <button class="cat-btn" data-cat="food">酿酒 / 食品 / 饮料 <span class="badge" id="count-food">0</span></button>
+    <button class="cat-btn" data-cat="arts">文科 / 传媒 / 出版 <span class="badge" id="count-arts">0</span></button>
+    <button class="cat-btn" data-cat="fin">银行 / 金融（不限专业） <span class="badge" id="count-fin">0</span></button>
+    <button class="cat-btn" data-cat="general">综合 / 央企兜底 <span class="badge" id="count-general">0</span></button>
+  </aside>
+
+  <main>
+    <div class="main-head">
+      <h2 id="currentTitle">全部入口</h2>
+      <span id="currentCount"></span>
+    </div>
+    <div class="guide-panel" id="guidePanel"></div>
+    <div class="grid" id="cardGrid">
+      <!-- 计算机 / 互联网 -->
+<a class="card" data-cat="cs" href="https://join.qq.com/" target="_blank">
+  <div class="name">腾讯校招</div>
+  <div class="note">计算机、软件、算法、产品、设计等</div>
+  <span class="url">join.qq.com</span>
+</a>
+<a class="card" data-cat="cs" href="https://campus.alibaba.com/" target="_blank">
+  <div class="name">阿里巴巴校招</div>
+  <div class="note">研发、算法、数据、产品、运营</div>
+  <span class="url">campus.alibaba.com</span>
+</a>
+<a class="card" data-cat="cs" href="https://jobs.bytedance.com/campus" target="_blank">
+  <div class="name">字节跳动校招</div>
+  <div class="note">后端、前端、算法、客户端、产品</div>
+  <span class="url">jobs.bytedance.com/campus</span>
+</a>
+<a class="card" data-cat="cs" href="https://talent.baidu.com/jobs/" target="_blank">
+  <div class="name">百度校招</div>
+  <div class="note">AI、研发、测试、产品、设计</div>
+  <span class="url">talent.baidu.com/jobs</span>
+</a>
+<a class="card" data-cat="cs" href="https://career.huawei.com/" target="_blank">
+  <div class="name">华为招聘</div>
+  <div class="note">研发、芯片、软件、硬件、销服</div>
+  <span class="url">career.huawei.com</span>
+</a>
+<a class="card" data-cat="cs" href="https://campus.meituan.com/" target="_blank">
+  <div class="name">美团校招</div>
+  <div class="note">研发、算法、产品、运营、商分</div>
+  <span class="url">campus.meituan.com</span>
+</a>
+<a class="card" data-cat="cs" href="https://zhaopin.jd.com/" target="_blank">
+  <div class="name">京东招聘</div>
+  <div class="note">技术、产品、供应链、市场</div>
+  <span class="url">zhaopin.jd.com</span>
+</a>
+<a class="card" data-cat="cs" href="https://campus.xiaohongshu.com/" target="_blank">
+  <div class="name">小红书校招</div>
+  <div class="note">研发、算法、产品、内容运营</div>
+  <span class="url">campus.xiaohongshu.com</span>
+</a>
+
+<!-- 机械 / 制造 / 重工 -->
+<a class="card" data-cat="mech" href="https://genertec.zhiye.com/" target="_blank">
+  <div class="name">通用技术集团</div>
+  <div class="note">机床/先进制造；也招医疗、经管、法学文学</div>
+  <span class="url">genertec.zhiye.com</span>
+</a>
+<a class="card" data-cat="mech" href="https://casic.zhiye.com/campus" target="_blank">
+  <div class="name">航天科工集团</div>
+  <div class="note">机械、材料、电气、控制、自动化</div>
+  <span class="url">casic.zhiye.com/campus</span>
+</a>
+<a class="card" data-cat="mech" href="https://cssc.zhiye.com/campus" target="_blank">
+  <div class="name">中国船舶集团</div>
+  <div class="note">船舶设计、机械、电气、轮机、算法</div>
+  <span class="url">cssc.zhiye.com/campus</span>
+</a>
+<a class="card" data-cat="mech" href="https://zhaopin.cnpc.com.cn/" target="_blank">
+  <div class="name">中国石油</div>
+  <div class="note">石油工程、机械、自动化、化工</div>
+  <span class="url">zhaopin.cnpc.com.cn</span>
+</a>
+
+<!-- 医疗 / 医药 -->
+<a class="card" data-cat="med" href="https://careers.jnj.com.cn/" target="_blank">
+  <div class="name">强生（医疗健康）</div>
+  <div class="note">临床、生物医学工程、商科、外语</div>
+  <span class="url">careers.jnj.com.cn</span>
+</a>
+<a class="card" data-cat="med" href="https://career.mindray.com/campus" target="_blank">
+  <div class="name">迈瑞医疗</div>
+  <div class="note">研发、机械、硬件、国际销售（英语）</div>
+  <span class="url">career.mindray.com/campus</span>
+</a>
+<a class="card" data-cat="med" href="https://wuxiapptec.zhiye.com/campus/jobs" target="_blank">
+  <div class="name">药明康德</div>
+  <div class="note">药学、化学、生物、临床、护理</div>
+  <span class="url">wuxiapptec.zhiye.com</span>
+</a>
+<a class="card" data-cat="med" href="https://app.mokahr.com/campus-recruitment/pharmaron/128107" target="_blank">
+  <div class="name">康龙化成</div>
+  <div class="note">生命科学研发，药学/化学/生物类</div>
+  <span class="url">mokahr.com</span>
+</a>
+
+<!-- 酿酒 / 食品 -->
+<a class="card" data-cat="food" href="https://www.wuliangye.com.cn/zhaopin/campus" target="_blank">
+  <div class="name">五粮液校招</div>
+  <div class="note">酿酒、技术研发、质量检测、管理</div>
+  <span class="url">wuliangye.com.cn</span>
+</a>
+<a class="card" data-cat="food" href="https://mtxz2026.zhaopin.com" target="_blank">
+  <div class="name">茅台集团校招</div>
+  <div class="note">酒体设计、能源科研、法务、财务、综合</div>
+  <span class="url">mtxz2026.zhaopin.com</span>
+</a>
+<a class="card" data-cat="food" href="https://yili.hotjob.cn" target="_blank">
+  <div class="name">伊利集团</div>
+  <div class="note">食品、机械、化学、自动化、市场</div>
+  <span class="url">yili.hotjob.cn</span>
+</a>
+<a class="card" data-cat="food" href="https://mengniu.zhiye.com/custom/xiaoyuan" target="_blank">
+  <div class="name">蒙牛集团</div>
+  <div class="note">研发、市场、销售、供应链、财务</div>
+  <span class="url">mengniu.zhiye.com</span>
+</a>
+      <!-- 文科 / 传媒 / 出版 -->
+      <a class="card" data-cat="arts" href="https://jybzp.chsi.com.cn" target="_blank">
+        <div class="name">中国教育出版传媒集团</div>
+        <div class="note">人教社/高教社等，编辑、出版、管理</div>
+        <span class="url">jybzp.chsi.com.cn</span>
+      </a>
+      <a class="card" data-cat="arts" href="http://campus.51job.com/ppmg2026" target="_blank">
+        <div class="name">凤凰出版传媒集团</div>
+        <div class="note">编辑、新媒体、记者、策划、财务、管培</div>
+        <span class="url">campus.51job.com/ppmg2026</span>
+      </a>
+      <a class="card" data-cat="arts" href="http://hr.fltrp.com/campus" target="_blank">
+        <div class="name">外研社</div>
+        <div class="note">语言、新闻传播、法学、工商管理、国际中文</div>
+        <span class="url">hr.fltrp.com/campus</span>
+      </a>
+      <a class="card" data-cat="arts" href="https://hr.peopledaily.com.cn" target="_blank">
+        <div class="name">人民网</div>
+        <div class="note">全媒体记者/编辑，新闻、中文、传播</div>
+        <span class="url">hr.peopledaily.com.cn</span>
+      </a>
+      <a class="card" data-cat="arts" href="https://campus.southcn.com" target="_blank">
+        <div class="name">南方报业传媒集团</div>
+        <div class="note">记者、编辑、运营，文科重点</div>
+        <span class="url">campus.southcn.com</span>
+      </a>
+
+      <!-- 银行 / 金融 -->
+      <a class="card" data-cat="fin" href="http://job.ccb.com" target="_blank">
+        <div class="name">建设银行（专业不限）</div>
+        <div class="note">综合柜员、营销、管理，文科可投</div>
+        <span class="url">job.ccb.com</span>
+      </a>
+      <a class="card" data-cat="fin" href="https://job.spdb.com.cn" target="_blank">
+        <div class="name">浦发银行</div>
+        <div class="note">本科及以上，多岗位不限专业</div>
+        <span class="url">job.spdb.com.cn</span>
+      </a>
+      <a class="card" data-cat="fin" href="https://job.icbc.com.cn" target="_blank">
+        <div class="name">工商银行校招</div>
+        <div class="note">金融、经管、理工、部分岗位不限专业</div>
+        <span class="url">job.icbc.com.cn</span>
+      </a>
+      <a class="card" data-cat="fin" href="https://career.abchina.com.cn" target="_blank">
+        <div class="name">农业银行校招</div>
+        <div class="note">县域/城区岗位多，经管文科友好</div>
+        <span class="url">career.abchina.com.cn</span>
+      </a>
+      <a class="card" data-cat="fin" href="https://campus.chinahr.com/" target="_blank">
+        <div class="name">中国银行校招</div>
+        <div class="note">综合服务、信息科技、管理培训生</div>
+        <span class="url">campus.chinahr.com</span>
+      </a>
+
+      <!-- 综合兜底 -->
+      <a class="card" data-cat="general" href="https://www.iguopin.com/" target="_blank">
+        <div class="name">国聘网</div>
+        <div class="note">央企国企汇总，可按专业筛选，任何专业可扫</div>
+        <span class="url">iguopin.com</span>
+      </a>
+      <a class="card" data-cat="general" href="https://job.ncss.cn/" target="_blank">
+        <div class="name">国家大学生就业服务平台</div>
+        <div class="note">教育部官方平台，国企/事业单位</div>
+        <span class="url">job.ncss.cn</span>
+      </a>
+      <a class="card" data-cat="general" href="https://www.ciicscjob.com/" target="_blank">
+        <div class="name">中智招聘</div>
+        <div class="note">央企国企直招，综合岗位多</div>
+        <span class="url">ciicscjob.com</span>
+      </a>
+
+    </div>
+    <div class="empty" id="emptyState">没有找到匹配的公司或专业，换个关键词试试</div>
+  </main>
+</div>
+
+<script>
+  const catNames = {
+    all: "全部入口",
+    cs: "计算机 / 互联网",
+    mech: "机械 / 制造 / 重工",
+    med: "医疗 / 医药 / 器械",
+    food: "酿酒 / 食品 / 饮料",
+    arts: "文科 / 传媒 / 出版",
+    fin: "银行 / 金融（不限专业）",
+    general: "综合 / 央企兜底"
+  };
+
+  const guides = {
+    all: {
+      title: "校招通用规律",
+      content: `<p><strong>秋招是主战场</strong>：互联网大厂 7–8 月提前批、9–10 月正式批；央企国企 9–11 月集中；银行 9–12 月。<strong>春招是补录</strong>：次年 3–4 月，岗位少但仍有窗口。</p><p>点左侧具体分类，查看该行业的<strong>院校层次偏好</strong>和<strong>学历结构指标</strong>。</p>`,
+      metrics: []
+    },
+    cs: {
+      title: "计算机 / 互联网大厂 · 校招指南",
+      content: `<p><strong>时间线</strong>：提前批 7–8 月启动，秋招正式批 9–10 月为高峰；暑期实习转正是核心通道，大三下学期 3–4 月就要投递实习。</p><p><strong>录用特点</strong>：技术岗占比超 60%，AI、大模型方向扩招明显。</p>`,
+      metrics: [
+        { label: "院校层次（腾讯 2026 目标校）", high: 85, mid: 12, low: 3, highLabel: "985：22所", midLabel: "211：3所", lowLabel: "双非：1所", note: "双非窗口仅深圳大学；字节员工 985/211 本硕占比约 77%。" },
+        { label: "学历结构（核心研发岗）", high: 70, mid: 20, low: 10, highLabel: "硕士为主", midLabel: "本科可投", lowLabel: "博士优", note: "算法/核心研发以 985/211 硕士为主；本科更多流向测试、销售、供应链。" }
+      ]
+    },
+    mech: {
+      title: "机械 / 制造 / 重工央企 · 校招指南",
+      content: `<p><strong>时间线</strong>：秋招集中在 9–11 月，部分央企有提前批和统一招聘批次。</p><p><strong>录用特点</strong>：分化极大，核心装备央企高学历化，石油/民航类央企对口双非机会多。</p>`,
+      metrics: [
+        { label: "院校层次（东方电气 2026）", high: 76, mid: 16, low: 8, highLabel: "985/211：76.4%", midLabel: "其他", lowLabel: "双非：8人", note: "但中国航油 2026 双非占 70.7%，辽宁石油化工大学录用 13 人超多数 985。" },
+        { label: "学历结构（东方电气 2026）", high: 73, mid: 26, low: 1, highLabel: "硕士：72.9%", midLabel: "本科：25.9%", lowLabel: "博士：1人", note: "中国航油本科占 43%，行业对口院校本科通道更宽。" }
+      ]
+    },
+    med: {
+      title: "医疗 / 医药 / 器械 · 校招指南",
+      content: `<p><strong>时间线</strong>：秋招 9–11 月为主，春招 3–4 月补录。</p><p><strong>录用特点</strong>：研发岗博士/硕士为主，生产、QC、销售岗本科可投；院校高度对口。</p>`,
+      metrics: [
+        { label: "学历跨度", high: 55, mid: 35, low: 10, highLabel: "研发：硕/博", midLabel: "生产/QC：本科", lowLabel: "销售：本科起", note: "药明康德、康龙化成等研发岗以硕博为主；鲁南制药、双林生物等生产/质检岗本科可投。" },
+        { label: "院校偏好", high: 60, mid: 25, low: 15, highLabel: "医科/药科强校", midLabel: "综合院校", lowLabel: "其他", note: "中国医科大学、哈尔滨医科大学、药学强校优先；器械企业也去东南、哈工大（深圳）等工科院校。" }
+      ]
+    },
+    food: {
+      title: "酿酒 / 食品 / 饮料 · 校招指南",
+      content: `<p><strong>时间线</strong>：秋招 9–11 月，春招 3–4 月补录。</p><p><strong>录用特点</strong>：对口双非院校优势极大，核心操作岗本科为主，管理/技术岗硕士占比上升。</p>`,
+      metrics: [
+        { label: "院校层次（五粮液 2025 录用 281 人）", high: 29, mid: 45, low: 26, highLabel: "985/211/双一流：约29%", midLabel: "公办本科（含对口双非）：约45%", lowLabel: "民办本科：47人", note: "四川轻化工大学录用人数第一，茅台学院第二；公办本科合计 127 人，远超名校。" },
+        { label: "学历结构（五粮液 2025）", high: 55, mid: 44, low: 1, highLabel: "硕士：155人（55%）", midLabel: "本科：125人（45%）", lowLabel: "博士：1人", note: "酿酒操作、制曲等核心岗本科为主；硕士更多流向技术研发、管理岗。" }
+      ]
+    },
+        arts: {
+      title: "文科 / 传媒 / 出版 · 校招指南",
+      content: `<p><strong>时间线</strong>：出版传媒类秋招 10–11 月网申集中，流程较长。</p><p><strong>录用特点</strong>：头部单位硕士是基本盘，新媒体/地方文化公司本科机会更多。</p>`,
+      metrics: [
+        { label: "学历门槛", high: 65, mid: 30, low: 5, highLabel: "硕士及以上为主", midLabel: "本科可投（部分岗）", lowLabel: "博士（研究岗）", note: "外研社、中信出版头部编辑/研究岗硕士起步；新媒体运营、地方文化公司本科机会较多。" },
+        { label: "院校偏好", high: 50, mid: 30, low: 20, highLabel: "985/211及外语/传媒强校", midLabel: "省属重点", lowLabel: "其他", note: "部分文化单位明确要求 985/211 本科及以上；外研社对北外等语言类院校有天然偏好。" }
+      ]
+    },
+    fin: {
+      title: "银行 / 金融 · 校招指南",
+      content: `<p><strong>时间线</strong>：秋招 9–12 月规模最大，春招次年 3–4 月补录。</p><p><strong>录用特点</strong>：硕士化趋势明显，但财经类双非在本科录取中占比很高。</p>`,
+      metrics: [
+        { label: "院校层次（农发行 2026）", high: 48, mid: 29, low: 23, highLabel: "985/211：48.5%", midLabel: "财经类院校：29.5%", lowLabel: "其他双非", note: "东北财经、云南财经、河北金融学院等财经双非是本科录取主力；光大集团硕士占 96%。" },
+        { label: "学历结构（农发行 2026）", high: 79, mid: 20, low: 1, highLabel: "硕士：79.2%", midLabel: "本科：20.6%", lowLabel: "博士：1人", note: "柜员/营销岗本科可投；管培/管理岗基本硕士起步，政策性银行尤其明显。" }
+      ]
+    },
+    general: {
+      title: "综合 / 央企兜底 · 校招指南",
+      content: `<p><strong>时间线</strong>：央企国企秋招 9–11 月集中，春招 3–4 月补录。</p><p><strong>录用特点</strong>：不同央企之间学历和院校门槛差异极大，建议按具体单位查看公示名单。</p>`,
+      metrics: [
+        { label: "央企之间差异示例", high: 64, mid: 35, low: 1, highLabel: "航天科技：985占63.9%、零本科", midLabel: "中国航油：本科43%、双非70.7%", lowLabel: "中国铁建：本科66%", note: "同为央企，学历和院校门槛可以完全相反；投递前先查目标单位近两年的拟录用公示。" }
+      ]
+    }
+  };
+
+  const buttons = document.querySelectorAll(".cat-btn");
+  const cards = Array.from(document.querySelectorAll(".card"));
+  const searchInput = document.getElementById("searchInput");
+  const currentTitle = document.getElementById("currentTitle");
+  const currentCount = document.getElementById("currentCount");
+  const emptyState = document.getElementById("emptyState");
+  const guidePanel = document.getElementById("guidePanel");
+
+  const counts = { all: cards.length };
+  cards.forEach(c => {
+    const cat = c.dataset.cat;
+    counts[cat] = (counts[cat] || 0) + 1;
+  });
+  Object.keys(catNames).forEach(key => {
+    const el = document.getElementById("count-" + key);
+    if (el) el.textContent = counts[key] || 0;
+  });
+
+  let activeCat = "all";
+
+  function renderGuide() {
+    const g = guides[activeCat] || guides.all;
+    let metricsHtml = "";
+    if (g.metrics && g.metrics.length) {
+      metricsHtml = `<div class="metrics-grid">` + g.metrics.map(m => `
+        <div class="metric-card">
+          <div class="metric-label">${m.label}</div>
+          <div class="metric-bar">
+            <div class="metric-seg high" style="width:${m.high}%"></div>
+            <div class="metric-seg mid" style="width:${m.mid}%"></div>
+            <div class="metric-seg low" style="width:${m.low}%"></div>
+          </div>
+          <div class="metric-note">${m.highLabel} · ${m.midLabel} · ${m.lowLabel}</div>
+          <div class="metric-note" style="margin-top:4px;">${m.note}</div>
+        </div>
+      `).join("") + `</div>`;
+    }
+    guidePanel.innerHTML = `<h3>📌 ${g.title}</h3>${g.content}${metricsHtml}`;
+  }
+
+  function renderCards() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const catMatch = activeCat === "all" || card.dataset.cat === activeCat;
+      const text = card.innerText.toLowerCase();
+      const searchMatch = !keyword || text.includes(keyword);
+      const show = catMatch && searchMatch;
+      card.style.display = show ? "block" : "none";
+      if (show) visibleCount++;
+    });
+
+    currentTitle.textContent = catNames[activeCat];
+    currentCount.textContent = `共 ${visibleCount} 个入口`;
+    emptyState.style.display = visibleCount === 0 ? "block" : "none";
+  }
+
+  function renderAll() {
+    renderGuide();
+    renderCards();
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderAll();
+    });
+  });
+
+  searchInput.addEventListener("input", renderCards);
+  renderAll();
+</script>
 </body>
 </html>
