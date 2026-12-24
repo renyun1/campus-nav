@@ -3,1023 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>应届生校招大厂直投导航 · 分专业版</title>
+<title>应届生校招直投导航 · 分专业完整版</title>
 <style>
-  :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --primary: #2563eb;
-    --primary-light: #eff6ff;
-    --border: #e2e8f0;
-    --guide-bg: #fefce8;
-    --guide-border: #fde68a;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-  }
-  header {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    padding: 18px 24px;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-  }
-  .header-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  h1 { font-size: 20px; margin: 0; }
-  .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .search-box { position: relative; width: 320px; max-width: 100%; }
-  .search-box input {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 14px;
-    outline: none;
-    background: #f8fafc;
-  }
-  .search-box input:focus { border-color: var(--primary); background: #fff; }
-  .layout {
-    max-width: 1120px;
-    margin: 22px auto;
-    padding: 0 20px;
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 20px;
-    align-items: start;
-  }
-  aside {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    position: sticky;
-    top: 92px;
-  }
-  .aside-title {
-    font-size: 12px; color: var(--muted); padding: 6px 10px 10px; font-weight: 600;
-  }
-  .cat-btn {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 12px;
-    margin-bottom: 4px;
-    border: none;
-    border-radius: 9px;
-    background: transparent;
-    color: var(--text);
-    font-size: 14px;
-    cursor: pointer;
-    text-align: left;
-    transition: all .15s;
-  }
-  .cat-btn:hover { background: #f8fafc; }
-  .cat-btn.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
-  .badge {
-    font-size: 11px; background: #e2e8f0; color: #475569; padding: 1px 7px; border-radius: 999px;
-  }
-  .cat-btn.active .badge { background: var(--primary); color: #fff; }
-    .main-head {
-    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;
-  }
-  .main-head h2 { font-size: 17px; margin: 0; }
-  .main-head span { font-size: 12px; color: var(--muted); }
-  .guide-panel {
-    background: var(--guide-bg);
-    border: 1px solid var(--guide-border);
-    border-radius: 14px;
-    padding: 16px 18px;
-    margin-bottom: 18px;
-    font-size: 13px;
-    line-height: 1.7;
-  }
-  .guide-panel h3 {
-    margin: 0 0 8px; font-size: 14px; color: #92400e; display: flex; align-items: center; gap: 6px;
-  }
-  .guide-panel p { margin: 4px 0; }
-  .guide-panel strong { color: #78350f; }
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .metric-card {
-    background: #fff;
-    border: 1px solid #fde68a;
-    border-radius: 10px;
-    padding: 10px 12px;
-  }
-  .metric-label {
-    font-size: 12px; color: #92400e; font-weight: 600; margin-bottom: 6px;
-  }
-  .metric-bar {
-    height: 8px; background: #fef3c7; border-radius: 999px; overflow: hidden; display: flex; margin-bottom: 6px;
-  }
-  .metric-seg { height: 100%; }
-  .metric-seg.high { background: #dc2626; }
-  .metric-seg.mid { background: #f59e0b; }
-  .metric-seg.low { background: #10b981; }
-  .metric-note { font-size: 11px; color: #57534e; line-height: 1.5; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 12px;
-  }
-  a.card {
-    display: block;
-    padding: 15px 16px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    text-decoration: none;
-    color: var(--text);
-    transition: border-color .15s, box-shadow .15s, transform .15s;
-  }
-  a.card:hover {
-    border-color: var(--primary);
-    box-shadow: 0 6px 18px rgba(37, 99, 235, .08);
-    transform: translateY(-1px);
-  }
-  .name { font-weight: 600; font-size: 15px; margin-bottom: 5px; }
-  .note { font-size: 12px; color: var(--muted); line-height: 1.5; }
-  .url { font-size: 11px; color: var(--primary); margin-top: 8px; display: inline-block; }
-  .empty {
-    display: none; text-align: center; padding: 40px 20px; color: var(--muted);
-    background: var(--card); border: 1px dashed var(--border); border-radius: 12px;
-  }
-  @media (max-width: 768px) {
-    .layout { grid-template-columns: 1fr; }
-    aside { position: static; display: flex; overflow-x: auto; gap: 6px; padding: 8px; }
-    .aside-title { display: none; }
-    .cat-btn { width: auto; white-space: nowrap; margin-bottom: 0; gap: 6px; }
-  }
+  :root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--primary:#2563eb;--primary-light:#eff6ff;--border:#e2e8f0;--guide-bg:#fefce8;--guide-border:#fde68a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+  header{background:var(--card);border-bottom:1px solid var(--border);padding:16px 20px;position:sticky;top:0;z-index:20}
+  .header-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  h1{font-size:20px;margin:0}
+  .sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .search-box{width:300px;max-width:100%}
+  .search-box input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;outline:none;background:#f8fafc}
+  .search-box input:focus{border-color:var(--primary);background:#fff}
+  .top-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{border:1px solid var(--border);background:#fff;color:var(--text);padding:8px 12px;border-radius:9px;font-size:13px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--primary);color:var(--primary)}
+  .btn.pri{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .layout{max-width:1180px;margin:18px auto;padding:0 20px;display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+  aside{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px;position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto}
+  .aside-title{font-size:12px;color:var(--muted);padding:6px 10px 8px;font-weight:600}
+  .cat-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;margin-bottom:3px;border:none;border-radius:8px;background:transparent;color:var(--text);font-size:13px;cursor:pointer;text-align:left}
+  .cat-btn:hover{background:#f8fafc}
+  .cat-btn.active{background:var(--primary-light);color:var(--primary);font-weight:600}
+  .badge{font-size:11px;background:#e2e8f0;color:#475569;padding:1px 6px;border-radius:999px}
+  .cat-btn.active .badge{background:var(--primary);color:#fff}  .main-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .main-head h2{font-size:17px;margin:0}
+  .main-head span{font-size:12px;color:var(--muted)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .filters select{padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:12px;outline:none}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:12px}
+  .stat-chip{background:#fff;border:1px solid var(--border);border-radius:999px;padding:4px 10px;color:#334155}
+  .guide-panel{background:var(--guide-bg);border:1px solid var(--guide-border);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:13px;line-height:1.65}
+  .guide-panel h3{margin:0 0 6px;font-size:14px;color:#92400e}
+  .guide-panel p{margin:4px 0;color:#78350f}
+  .metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
+  .metric-card{background:#fff;border:1px solid #fde68a;border-radius:10px;padding:9px 10px}
+  .metric-label{font-size:11px;color:#92400e;font-weight:600;margin-bottom:5px}
+  .metric-bar{height:7px;background:#fef3c7;border-radius:999px;overflow:hidden;display:flex;margin-bottom:5px}
+  .metric-seg.high{background:#dc2626}.metric-seg.mid{background:#f59e0b}.metric-seg.low{background:#10b981}
+  .metric-note{font-size:11px;color:#57534e;line-height:1.45}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  a.card{display:block;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text);transition:border-color .15s,box-shadow .15s,transform .15s}
+  a.card:hover{border-color:var(--primary);box-shadow:0 6px 18px rgba(37,99,235,.08);transform:translateY(-1px)}
+  .name{font-weight:700;font-size:15px;margin-bottom:4px}
+  .note{font-size:12px;color:var(--muted);line-height:1.5}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+  .major-tag{font-size:11px;color:#1d4ed8;background:#eff6ff;padding:2px 7px;border-radius:6px;line-height:1.4}
+  .pill{font-size:11px;padding:2px 7px;border-radius:999px;background:#f1f5f9;color:#475569}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .url{font-size:11px;color:var(--primary);word-break:break-all}
+  .apply-tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#e2e8f0;color:#334155;cursor:pointer;user-select:none}
+  .apply-tag.s1{background:#dbeafe;color:#1d4ed8}
+  .apply-tag.s2{background:#fef3c7;color:#92400e}
+  .apply-tag.s3{background:#ede9fe;color:#5b21b6}
+  .apply-tag.s4{background:#dcfce7;color:#166534}
+  .note-btn{font-size:11px;color:var(--muted);background:transparent;border:none;cursor:pointer;padding:0}
+  .empty{display:none;text-align:center;padding:40px 16px;color:var(--muted);background:#fff;border:1px dashed var(--border);border-radius:12px;margin-top:12px}
+  footer{max-width:1180px;margin:20px auto 40px;padding:0 20px;font-size:11px;color:var(--muted);line-height:1.6}
+  @media(max-width:768px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding:8px}.aside-title{display:none}.cat-btn{width:auto;white-space:nowrap;margin-bottom:0}}
+  @media print{header,aside,.filters,.top-btns,.guide-panel,.stats{display:none!important}.layout{display:block}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="header-inner">
     <div>
-      <h1>应届生校招大厂直投通道</h1>
-      <div class="sub">选左侧专业板块 → 看校招指南与院校/学历指标 → 点公司直达官网</div>
+      <h1>应届生校招大厂直投导航</h1>
+      <div class="sub">官方入口 · 按专业搜索 · 按学历/院校/状态筛选 · 点卡片直达官网</div>
     </div>
     <div class="search-box">
-      <input id="searchInput" type="text" placeholder="搜索公司、专业，如：腾讯 / 医疗 / 文科 / 银行">
+      <input id="searchInput" placeholder="输入专业或公司：英语 / 会计 / 体育 / 地理 / 法学 / 腾讯">
+    </div>
+    <div class="top-btns">
+      <a class="btn pri" href="./resume.html">AI 简历工具</a>
+      <button class="btn" id="exportCsv">导出投递</button>
+      <button class="btn" id="importBtn">导入</button>
+      <input type="file" id="importFile" accept=".csv,.json" style="display:none">
+      <button class="btn" id="resetStatus">重置状态</button>
     </div>
   </div>
 </header>
-
 <div class="layout">
-  <aside id="sidebar">
-    <div class="aside-title">按专业/行业分类</div>
-    <button class="cat-btn active" data-cat="all">全部入口 <span class="badge" id="count-all">0</span></button>
-    <button class="cat-btn" data-cat="cs">计算机 / 互联网 <span class="badge" id="count-cs">0</span></button>
-    <button class="cat-btn" data-cat="mech">机械 / 制造 / 重工 <span class="badge" id="count-mech">0</span></button>
-    <button class="cat-btn" data-cat="med">医疗 / 医药 / 器械 <span class="badge" id="count-med">0</span></button>
-    <button class="cat-btn" data-cat="food">酿酒 / 食品 / 饮料 <span class="badge" id="count-food">0</span></button>
-    <button class="cat-btn" data-cat="arts">文科 / 传媒 / 出版 <span class="badge" id="count-arts">0</span></button>
-    <button class="cat-btn" data-cat="fin">银行 / 金融（不限专业） <span class="badge" id="count-fin">0</span></button>
-    <button class="cat-btn" data-cat="general">综合 / 央企兜底 <span class="badge" id="count-general">0</span></button>
-    <button class="cat-btn" data-cat="sme">中小企业 / 专精特新 <span class="badge" id="count-sme">0</span></button>
-  </aside>
-
+  <aside id="sidebar"><div class="aside-title">按专业 / 行业分类</div></aside>
   <main>
-    <div class="main-head">
-      <h2 id="currentTitle">全部入口</h2>
-      <span id="currentCount"></span>
-    </div>
-    <div class="guide-panel" id="guidePanel"></div>
-    <div class="grid" id="cardGrid">
-      <!-- 计算机 / 互联网 -->
-<a class="card" data-cat="cs" href="https://join.qq.com/" target="_blank">
-  <div class="name">腾讯校招</div>
-  <div class="note">计算机、软件、算法、产品、设计等</div>
-  <span class="url">join.qq.com</span>
-</a>
-<a class="card" data-cat="cs" href="https://campus.alibaba.com/" target="_blank">
-  <div class="name">阿里巴巴校招</div>
-  <div class="note">研发、算法、数据、产品、运营</div>
-  <span class="url">campus.alibaba.com</span>
-</a>
-<a class="card" data-cat="cs" href="https://jobs.bytedance.com/campus" target="_blank">
-  <div class="name">字节跳动校招</div>
-  <div class="note">后端、前端、算法、客户端、产品</div>
-  <span class="url">jobs.bytedance.com/campus</span>
-</a>
-<a class="card" data-cat="cs" href="https://talent.baidu.com/jobs/" target="_blank">
-  <div class="name">百度校招</div>
-  <div class="note">AI、研发、测试、产品、设计</div>
-  <span class="url">talent.baidu.com/jobs</span>
-</a>
-<a class="card" data-cat="cs" href="https://career.huawei.com/" target="_blank">
-  <div class="name">华为招聘</div>
-  <div class="note">研发、芯片、软件、硬件、销服</div>
-  <span class="url">career.huawei.com</span>
-</a>
-<a class="card" data-cat="cs" href="https://campus.meituan.com/" target="_blank">
-  <div class="name">美团校招</div>
-  <div class="note">研发、算法、产品、运营、商分</div>
-  <span class="url">campus.meituan.com</span>
-</a>
-<a class="card" data-cat="cs" href="https://zhaopin.jd.com/" target="_blank">
-  <div class="name">京东招聘</div>
-  <div class="note">技术、产品、供应链、市场</div>
-  <span class="url">zhaopin.jd.com</span>
-</a>
-<a class="card" data-cat="cs" href="https://campus.xiaohongshu.com/" target="_blank">
-  <div class="name">小红书校招</div>
-  <div class="note">研发、算法、产品、内容运营</div>
-  <span class="url">campus.xiaohongshu.com</span>
-</a>
-
-<!-- 机械 / 制造 / 重工 -->
-<a class="card" data-cat="mech" href="https://genertec.zhiye.com/" target="_blank">
-  <div class="name">通用技术集团</div>
-  <div class="note">机床/先进制造；也招医疗、经管、法学文学</div>
-  <span class="url">genertec.zhiye.com</span>
-</a>
-<a class="card" data-cat="mech" href="https://casic.zhiye.com/campus" target="_blank">
-  <div class="name">航天科工集团</div>
-  <div class="note">机械、材料、电气、控制、自动化</div>
-  <span class="url">casic.zhiye.com/campus</span>
-</a>
-<a class="card" data-cat="mech" href="https://cssc.zhiye.com/campus" target="_blank">
-  <div class="name">中国船舶集团</div>
-  <div class="note">船舶设计、机械、电气、轮机、算法</div>
-  <span class="url">cssc.zhiye.com/campus</span>
-</a>
-<a class="card" data-cat="mech" href="https://zhaopin.cnpc.com.cn/" target="_blank">
-  <div class="name">中国石油</div>
-  <div class="note">石油工程、机械、自动化、化工</div>
-  <span class="url">zhaopin.cnpc.com.cn</span>
-</a>
-
-<!-- 医疗 / 医药 -->
-<a class="card" data-cat="med" href="https://careers.jnj.com.cn/" target="_blank">
-  <div class="name">强生（医疗健康）</div>
-  <div class="note">临床、生物医学工程、商科、外语</div>
-  <span class="url">careers.jnj.com.cn</span>
-</a>
-<a class="card" data-cat="med" href="https://career.mindray.com/campus" target="_blank">
-  <div class="name">迈瑞医疗</div>
-  <div class="note">研发、机械、硬件、国际销售（英语）</div>
-  <span class="url">career.mindray.com/campus</span>
-</a>
-<a class="card" data-cat="med" href="https://wuxiapptec.zhiye.com/campus/jobs" target="_blank">
-  <div class="name">药明康德</div>
-  <div class="note">药学、化学、生物、临床、护理</div>
-  <span class="url">wuxiapptec.zhiye.com</span>
-</a>
-<a class="card" data-cat="med" href="https://app.mokahr.com/campus-recruitment/pharmaron/128107" target="_blank">
-  <div class="name">康龙化成</div>
-  <div class="note">生命科学研发，药学/化学/生物类</div>
-  <span class="url">mokahr.com</span>
-</a>
-
-<!-- 酿酒 / 食品 -->
-<a class="card" data-cat="food" href="https://www.wuliangye.com.cn/zhaopin/campus" target="_blank">
-  <div class="name">五粮液校招</div>
-  <div class="note">酿酒、技术研发、质量检测、管理</div>
-  <span class="url">wuliangye.com.cn</span>
-</a>
-<a class="card" data-cat="food" href="https://mtxz2026.zhaopin.com" target="_blank">
-  <div class="name">茅台集团校招</div>
-  <div class="note">酒体设计、能源科研、法务、财务、综合</div>
-  <span class="url">mtxz2026.zhaopin.com</span>
-</a>
-<a class="card" data-cat="food" href="https://yili.hotjob.cn" target="_blank">
-  <div class="name">伊利集团</div>
-  <div class="note">食品、机械、化学、自动化、市场</div>
-  <span class="url">yili.hotjob.cn</span>
-</a>
-<a class="card" data-cat="food" href="https://mengniu.zhiye.com/custom/xiaoyuan" target="_blank">
-  <div class="name">蒙牛集团</div>
-  <div class="note">研发、市场、销售、供应链、财务</div>
-  <span class="url">mengniu.zhiye.com</span>
-</a>
-      <!-- 文科 / 传媒 / 出版 -->
-      <a class="card" data-cat="arts" href="https://jybzp.chsi.com.cn" target="_blank">
-        <div class="name">中国教育出版传媒集团</div>
-        <div class="note">人教社/高教社等，编辑、出版、管理</div>
-        <span class="url">jybzp.chsi.com.cn</span>
-      </a>
-      <a class="card" data-cat="arts" href="http://campus.51job.com/ppmg2026" target="_blank">
-        <div class="name">凤凰出版传媒集团</div>
-        <div class="note">编辑、新媒体、记者、策划、财务、管培</div>
-        <span class="url">campus.51job.com/ppmg2026</span>
-      </a>
-      <a class="card" data-cat="arts" href="http://hr.fltrp.com/campus" target="_blank">
-        <div class="name">外研社</div>
-        <div class="note">语言、新闻传播、法学、工商管理、国际中文</div>
-        <span class="url">hr.fltrp.com/campus</span>
-      </a>
-      <a class="card" data-cat="arts" href="https://hr.peopledaily.com.cn" target="_blank">
-        <div class="name">人民网</div>
-        <div class="note">全媒体记者/编辑，新闻、中文、传播</div>
-        <span class="url">hr.peopledaily.com.cn</span>
-      </a>
-      <a class="card" data-cat="arts" href="https://campus.southcn.com" target="_blank">
-        <div class="name">南方报业传媒集团</div>
-        <div class="note">记者、编辑、运营，文科重点</div>
-        <span class="url">campus.southcn.com</span>
-      </a>
-
-      <!-- 银行 / 金融 -->
-      <a class="card" data-cat="fin" href="http://job.ccb.com" target="_blank">
-        <div class="name">建设银行（专业不限）</div>
-        <div class="note">综合柜员、营销、管理，文科可投</div>
-        <span class="url">job.ccb.com</span>
-      </a>
-      <a class="card" data-cat="fin" href="https://job.spdb.com.cn" target="_blank">
-        <div class="name">浦发银行</div>
-        <div class="note">本科及以上，多岗位不限专业</div>
-        <span class="url">job.spdb.com.cn</span>
-      </a>
-      <a class="card" data-cat="fin" href="https://job.icbc.com.cn" target="_blank">
-        <div class="name">工商银行校招</div>
-        <div class="note">金融、经管、理工、部分岗位不限专业</div>
-        <span class="url">job.icbc.com.cn</span>
-      </a>
-      <a class="card" data-cat="fin" href="https://career.abchina.com.cn" target="_blank">
-        <div class="name">农业银行校招</div>
-        <div class="note">县域/城区岗位多，经管文科友好</div>
-        <span class="url">career.abchina.com.cn</span>
-      </a>
-      <a class="card" data-cat="fin" href="https://campus.chinahr.com/" target="_blank">
-        <div class="name">中国银行校招</div>
-        <div class="note">综合服务、信息科技、管理培训生</div>
-        <span class="url">campus.chinahr.com</span>
-      </a>
-
-      <!-- 综合兜底 -->
-      <a class="card" data-cat="general" href="https://www.iguopin.com/" target="_blank">
-        <div class="name">国聘网</div>
-        <div class="note">央企国企汇总，可按专业筛选，任何专业可扫</div>
-        <span class="url">iguopin.com</span>
-      </a>
-      <a class="card" data-cat="general" href="https://job.ncss.cn/" target="_blank">
-        <div class="name">国家大学生就业服务平台</div>
-        <div class="note">教育部官方平台，国企/事业单位</div>
-        <span class="url">job.ncss.cn</span>
-      </a>
-      <a class="card" data-cat="general" href="https://www.ciicscjob.com/" target="_blank">
-        <div class="name">中智招聘</div>
-        <div class="note">央企国企直招，综合岗位多</div>
-        <span class="url">ciicscjob.com</span>
-      </a>
-      <!-- 中小企业 / 专精特新（官方安全入口） -->
-<a class="card" data-cat="sme" href="https://brzp.chinasme.cn/" target="_blank">
-  <div class="name">全国中小企业百日招聘（工信部）</div>
-  <div class="note">官方平台 · 专精特新企业集中 · 本科岗位多 · 无中介</div>
-  <span class="url">brzp.chinasme.cn</span>
-</a>
-<a class="card" data-cat="sme" href="https://huicecom.zhiye.com/Campus" target="_blank">
-  <div class="name">慧策（掌上先机）· 独角兽</div>
-  <div class="note">本科起、不限专业 · 销售/实施/测试/职能管培 · 全国多城市</div>
-  <span class="url">huicecom.zhiye.com/Campus</span>
-</a>
-<a class="card" data-cat="sme" href="https://siglent.zhiye.com/campus/jobs" target="_blank">
-  <div class="name">鼎阳科技 · 专精特新小巨人</div>
-  <div class="note">测试/应用/硬件岗明确本科可投 · 电子/通信/自动化</div>
-  <span class="url">siglent.zhiye.com/campus/jobs</span>
-</a>
-<a class="card" data-cat="sme" href="https://www.hanon.com.cn/" target="_blank">
-  <div class="name">海能技术 · 分析仪器小巨人</div>
-  <div class="note">食品/制药/环境方向 · 本科可投 · 官网招聘入口</div>
-  <span class="url">hanon.com.cn</span>
-</a>
-<a class="card" data-cat="sme" href="http://www.injet.cn/" target="_blank">
-  <div class="name">英杰电气 · 制造业单项冠军</div>
-  <div class="note">供应链/质量/生产管理培训生 · 本科起 · 官网投递</div>
-  <span class="url">injet.cn</span>
-</a>
-<a class="card" data-cat="sme" href="https://www.zkml.com/" target="_blank">
-  <div class="name">中科美菱 · 低温科技</div>
-  <div class="note">销售工程师/海外销售 · 本科及以上 · 理工类友好</div>
-  <span class="url">zkml.com</span>
-</a>
-
-    </div>
-    <div class="empty" id="emptyState">没有找到匹配的公司或专业，换个关键词试试</div>
-  </main>
-</div>
-
-<script>
-  const catNames = {
-    all: "全部入口",
-    cs: "计算机 / 互联网",
-    mech: "机械 / 制造 / 重工",
-    med: "医疗 / 医药 / 器械",
-    food: "酿酒 / 食品 / 饮料",
-    arts: "文科 / 传媒 / 出版",
-    fin: "银行 / 金融（不限专业）",
-    general: "综合 / 央企兜底",
-    sme: "中小企业 / 专精特新"
-  };
-
-  const guides = {
-    all: {
-      title: "校招通用规律",
-      content: `<p><strong>秋招是主战场</strong>：互联网大厂 7–8 月提前批、9–10 月正式批；央企国企 9–11 月集中；银行 9–12 月。<strong>春招是补录</strong>：次年 3–4 月，岗位少但仍有窗口。</p><p>点左侧具体分类，查看该行业的<strong>院校层次偏好</strong>和<strong>学历结构指标</strong>。</p>`,
-      metrics: []
-    },
-    cs: {
-      title: "计算机 / 互联网大厂 · 校招指南",
-      content: `<p><strong>时间线</strong>：提前批 7–8 月启动，秋招正式批 9–10 月为高峰；暑期实习转正是核心通道，大三下学期 3–4 月就要投递实习。</p><p><strong>录用特点</strong>：技术岗占比超 60%，AI、大模型方向扩招明显。</p>`,
-      metrics: [
-        { label: "院校层次（腾讯 2026 目标校）", high: 85, mid: 12, low: 3, highLabel: "985：22所", midLabel: "211：3所", lowLabel: "双非：1所", note: "双非窗口仅深圳大学；字节员工 985/211 本硕占比约 77%。" },
-        { label: "学历结构（核心研发岗）", high: 70, mid: 20, low: 10, highLabel: "硕士为主", midLabel: "本科可投", lowLabel: "博士优", note: "算法/核心研发以 985/211 硕士为主；本科更多流向测试、销售、供应链。" }
-      ]
-    },
-    mech: {
-      title: "机械 / 制造 / 重工央企 · 校招指南",
-      content: `<p><strong>时间线</strong>：秋招集中在 9–11 月，部分央企有提前批和统一招聘批次。</p><p><strong>录用特点</strong>：分化极大，核心装备央企高学历化，石油/民航类央企对口双非机会多。</p>`,
-      metrics: [
-        { label: "院校层次（东方电气 2026）", high: 76, mid: 16, low: 8, highLabel: "985/211：76.4%", midLabel: "其他", lowLabel: "双非：8人", note: "但中国航油 2026 双非占 70.7%，辽宁石油化工大学录用 13 人超多数 985。" },
-        { label: "学历结构（东方电气 2026）", high: 73, mid: 26, low: 1, highLabel: "硕士：72.9%", midLabel: "本科：25.9%", lowLabel: "博士：1人", note: "中国航油本科占 43%，行业对口院校本科通道更宽。" }
-      ]
-    },
-    med: {
-      title: "医疗 / 医药 / 器械 · 校招指南",
-      content: `<p><strong>时间线</strong>：秋招 9–11 月为主，春招 3–4 月补录。</p><p><strong>录用特点</strong>：研发岗博士/硕士为主，生产、QC、销售岗本科可投；院校高度对口。</p>`,
-      metrics: [
-        { label: "学历跨度", high: 55, mid: 35, low: 10, highLabel: "研发：硕/博", midLabel: "生产/QC：本科", lowLabel: "销售：本科起", note: "药明康德、康龙化成等研发岗以硕博为主；鲁南制药、双林生物等生产/质检岗本科可投。" },
-        { label: "院校偏好", high: 60, mid: 25, low: 15, highLabel: "医科/药科强校", midLabel: "综合院校", lowLabel: "其他", note: "中国医科大学、哈尔滨医科大学、药学强校优先；器械企业也去东南、哈工大（深圳）等工科院校。" }
-      ]
-    },
-    food: {
-      title: "酿酒 / 食品 / 饮料 · 校招指南",
-      content: `<p><strong>时间线</strong>：秋招 9–11 月，春招 3–4 月补录。</p><p><strong>录用特点</strong>：对口双非院校优势极大，核心操作岗本科为主，管理/技术岗硕士占比上升。</p>`,
-      metrics: [
-        { label: "院校层次（五粮液 2025 录用 281 人）", high: 29, mid: 45, low: 26, highLabel: "985/211/双一流：约29%", midLabel: "公办本科（含对口双非）：约45%", lowLabel: "民办本科：47人", note: "四川轻化工大学录用人数第一，茅台学院第二；公办本科合计 127 人，远超名校。" },
-        { label: "学历结构（五粮液 2025）", high: 55, mid: 44, low: 1, highLabel: "硕士：155人（55%）", midLabel: "本科：125人（45%）", lowLabel: "博士：1人", note: "酿酒操作、制曲等核心岗本科为主；硕士更多流向技术研发、管理岗。" }
-      ]
-    },
-        arts: {
-      title: "文科 / 传媒 / 出版 · 校招指南",
-      content: `<p><strong>时间线</strong>：出版传媒类秋招 10–11 月网申集中，流程较长。</p><p><strong>录用特点</strong>：头部单位硕士是基本盘，新媒体/地方文化公司本科机会更多。</p>`,
-      metrics: [
-        { label: "学历门槛", high: 65, mid: 30, low: 5, highLabel: "硕士及以上为主", midLabel: "本科可投（部分岗）", lowLabel: "博士（研究岗）", note: "外研社、中信出版头部编辑/研究岗硕士起步；新媒体运营、地方文化公司本科机会较多。" },
-        { label: "院校偏好", high: 50, mid: 30, low: 20, highLabel: "985/211及外语/传媒强校", midLabel: "省属重点", lowLabel: "其他", note: "部分文化单位明确要求 985/211 本科及以上；外研社对北外等语言类院校有天然偏好。" }
-      ]
-    },
-    fin: {
-      title: "银行 / 金融 · 校招指南",
-      content: `<p><strong>时间线</strong>：秋招 9–12 月规模最大，春招次年 3–4 月补录。</p><p><strong>录用特点</strong>：硕士化趋势明显，但财经类双非在本科录取中占比很高。</p>`,
-      metrics: [
-        { label: "院校层次（农发行 2026）", high: 48, mid: 29, low: 23, highLabel: "985/211：48.5%", midLabel: "财经类院校：29.5%", lowLabel: "其他双非", note: "东北财经、云南财经、河北金融学院等财经双非是本科录取主力；光大集团硕士占 96%。" },
-        { label: "学历结构（农发行 2026）", high: 79, mid: 20, low: 1, highLabel: "硕士：79.2%", midLabel: "本科：20.6%", lowLabel: "博士：1人", note: "柜员/营销岗本科可投；管培/管理岗基本硕士起步，政策性银行尤其明显。" }
-      ]
-    },
-    general: {
-      title: "综合 / 央企兜底 · 校招指南",
-      content: `<p><strong>时间线</strong>：央企国企秋招 9–11 月集中，春招 3–4 月补录。</p><p><strong>录用特点</strong>：不同央企之间学历和院校门槛差异极大，建议按具体单位查看公示名单。</p>`,
-      metrics: [
-        { label: "央企之间差异示例", high: 64, mid: 35, low: 1, highLabel: "航天科技：985占63.9%、零本科", midLabel: "中国航油：本科43%、双非70.7%", lowLabel: "中国铁建：本科66%", note: "同为央企，学历和院校门槛可以完全相反；投递前先查目标单位近两年的拟录用公示。" }
-      ]
-    }
-  };
-
-  const buttons = document.querySelectorAll(".cat-btn");
-  const cards = Array.from(document.querySelectorAll(".card"));
-  const searchInput = document.getElementById("searchInput");
-  const currentTitle = document.getElementById("currentTitle");
-  const currentCount = document.getElementById("currentCount");
-  const emptyState = document.getElementById("emptyState");
-  const guidePanel = document.getElementById("guidePanel");
-
-  const counts = { all: cards.length };
-  cards.forEach(c => {
-    const cat = c.dataset.cat;
-    counts[cat] = (counts[cat] || 0) + 1;
-  });
-  Object.keys(catNames).forEach(key => {
-    const el = document.getElementById("count-" + key);
-    if (el) el.textContent = counts[key] || 0;
-  });
-
-  let activeCat = "all";
-
-  function renderGuide() {
-    const g = guides[activeCat] || guides.all;
-    let metricsHtml = "";
-    if (g.metrics && g.metrics.length) {
-      metricsHtml = `<div class="metrics-grid">` + g.metrics.map(m => `
-        <div class="metric-card">
-          <div class="metric-label">${m.label}</div>
-          <div class="metric-bar">
-            <div class="metric-seg high" style="width:${m.high}%"></div>
-            <div class="metric-seg mid" style="width:${m.mid}%"></div>
-            <div class="metric-seg low" style="width:${m.low}%"></div>
-          </div>
-          <div class="metric-note">${m.highLabel} · ${m.midLabel} · ${m.lowLabel}</div>
-          <div class="metric-note" style="margin-top:4px;">${m.note}</div>
-        </div>
-      `).join("") + `</div>`;
-    }
-    guidePanel.innerHTML = `<h3>📌 ${g.title}</h3>${g.content}${metricsHtml}`;
-  }
-
-  function renderCards() {
-    const keyword = searchInput.value.trim().toLowerCase();
-    let visibleCount = 0;
-
-    cards.forEach(card => {
-      const catMatch = activeCat === "all" || card.dataset.cat === activeCat;
-      const text = card.innerText.toLowerCase();
-      const searchMatch = !keyword || text.includes(keyword);
-      const show = catMatch && searchMatch;
-      card.style.display = show ? "block" : "none";
-      if (show) visibleCount++;
-    });
-
-    currentTitle.textContent = catNames[activeCat];
-    currentCount.textContent = `共 ${visibleCount} 个入口`;
-    emptyState.style.display = visibleCount === 0 ? "block" : "none";
-  }
-
-  function renderAll() {
-    renderGuide();
-    renderCards();
-  }
-
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      buttons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
-      renderAll();
-    });
-  });
-
-  searchInput.addEventListener("input", renderCards);
-  renderAll();
-</script>
+    <div class="main-head"><h2 id="currentTitle">全部入口</h2><span id="currentCount"></span></div>
+    <div class="filters">
+      <select id="fDegree"><option value="all">学历：全部</option><option value="bachelor">本科可投</option><option value="master">硕士 / 硕博</option></se<script src="./data.js"></script>
 <script>
 (function(){
-  const sidebar = document.getElementById("sidebar");
-  const cardGrid = document.getElementById("cardGrid");
-  if (!sidebar || !cardGrid) return;
-
-  // 1. 加中小企业分类按钮
-  sidebar.insertAdjacentHTML("beforeend", `<button class="cat-btn" data-cat="sme">中小企业 / 专精特新 <span class="badge" id="count-sme">0</span></button>`);
-
-  const smeCards = [
-    { href:"https://brzp.chinasme.cn/", name:"全国中小企业百日招聘（工信部）", note:"官方平台 · 专精特新集中 · 本科岗位多 · 无中介" },
-    { href:"https://www.ncss.cn", name:"国家大学生就业服务平台（教育部）", note:"官方审核企业 · 中小企业与国企岗位汇总" },
-    { href:"https://huicecom.zhiye.com/Campus", name:"慧策（掌上先机）· 独角兽", note:"本科起、不限专业 · 销售/实施/测试/职能管培" },
-    { href:"https://siglent.zhiye.com/campus/jobs", name:"鼎阳科技 · 专精特新小巨人", note:"测试/应用/硬件岗明确本科可投 · 电子通信自动化" },
-    { href:"https://www.hanon.com.cn/", name:"海能技术 · 分析仪器小巨人", note:"食品/制药/环境方向 · 本科可投 · 官网招聘" },
-    { href:"http://www.injet.cn/", name:"英杰电气 · 制造业单项冠军", note:"供应链/质量/生产管理培训生 · 本科起 · 官网投递" },
-    { href:"https://www.zkml.com/", name:"中科美菱 · 低温科技", note:"销售工程师/海外销售 · 本科及以上 · 理工友好" }
-  ];
-
-  const newCards = [];
-  smeCards.forEach(item => {
-    const a = document.createElement("a");
-    a.className = "card";
-    a.dataset.cat = "sme";
-    a.href = item.href;
-    a.target = "_blank";
-    const host = item.href.replace(/^https?:\/\//,"").split("/")[0];
-    a.innerHTML = `<div class="name">${item.name}</div><div class="note">${item.note}</div><span class="url">${host}</span>`;
-    cardGrid.appendChild(a);
-    newCards.push(a);
-  });
-
-  if (typeof cards !== "undefined" && Array.isArray(cards)) cards.push(...newCards);
-  const countSme = document.getElementById("count-sme");
-  if (countSme) countSme.textContent = smeCards.length;
-  const countAll = document.getElementById("count-all");
-  if (countAll && typeof cards !== "undefined") countAll.textContent = cards.length;
-
-  if (typeof catNames !== "undefined") catNames.sme = "中小企业 / 专精特新";
-  if (typeof guides !== "undefined") {
-    guides.sme = {
-      title: "中小企业 / 专精特新 · 校招指南与防骗提醒",
-      content: `<p><strong>时间线</strong>：秋招 9–11 月、春招 3–4 月，中小企业滚动招聘多，部分全年可投。</p>
-      <p><strong>学历与院校</strong>：公办本科/对口双非为主力，大量岗位本科可投；更看专业匹配和实操经历，不卡名校。</p>
-      <p><strong>防骗红线</strong>：只从工信部专区、教育部平台、企业官网进入；凡要求交培训费、押金、培训贷、付费内推、承诺“零门槛高薪”的，一律是骗局。</p>`,
-      metrics: [
-        { label:"院校层次（中小企业参考）", high:15, mid:65, low:20, highLabel:"985/211：约15%", midLabel:"公办本科/双非：约65%", lowLabel:"其他：约20%", note:"普通公办本科是对口主力，专业和实习比学校名头更重要。" },
-        { label:"学历结构（典型岗位）", high:70, mid:25, low:5, highLabel:"本科：约70%", midLabel:"硕士：约25%", lowLabel:"博士：约5%", note:"测试、实施、工艺、质量、销售、职能管培大量招本科。" }
-      ]
-    };
-  }
-
-  const smeBtn = sidebar.querySelector('[data-cat="sme"]');
-  if (smeBtn) {
-    smeBtn.addEventListener("click", () => {
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      smeBtn.classList.add("active");
-      if (typeof activeCat !== "undefined") activeCat = "sme";
-      if (typeof renderAll === "function") renderAll();
-    });
-  }
-
-  // 2. 投递状态标签
-  const KEY = "campus_apply_status_v1";
+  const $ = id => document.getElementById(id);
+  const RAW = window.CAMPUS_DATA || { cats: [], list: [] };
+  const catMap = Object.fromEntries(RAW.cats.map(c => [c.key, c.name]));
+  const companies = RAW.list.map((r, i) => ({
+    id:i, cat:r[0], name:r[1], dir:r[2], major:r[3], degree:r[4], school:r[5], href:r[6],
+    host:r[6].replace(/^https?:\/\//,"").split("/")[0]
+  }));
+  const GUIDES = {
+    all:{title:"校招通用指南",time:"互联网7-10月；央企国企9-11月；银行9-12月；春招次年3-4月补录。",school:"不同行业门槛差异大，先选赛道再看院校。",degree:"本科与硕士均有通道，研发/管培硕士占比高。",m:[30,50,20],lbl:["985/211约30%","公办/双非约50%","其他约20%"],note:"顶部搜索框可直接输入专业名称跨分类查找。"},
+    cs:{title:"计算机 / 互联网指南",time:"7-8月提前批，9-10月正式批；暑期实习转正是核心。",school:"985/211及目标校优先，双非窗口集中在深大等。",degree:"核心研发硕士为主，本科多流向测试/产品/运营/销服。",m:[70,22,8],lbl:["重点/目标校70%","公办/双非22%","其他8%"],note:"AI、大模型方向扩招明显。"},
+    mech:{title:"机械 / 制造 / 重工指南",time:"秋招9-11月集中，部分有提前批。",school:"工科强校与对口行业院校并重。",degree:"研发偏硕士，工艺/设备/质量/供应链本科机会多。",m:[55,35,10],lbl:["重点/强校55%","公办/双非35%","其他10%"],note:"投递前查目标子公司公示名单。"},
+    med:{title:"医疗 / 医药 / 器械指南",time:"秋招9-11月，春招3-4月补录。",school:"医科药科强校优先，器械也招工科商科。",degree:"研发硕博为主，生产/QC/销售本科可投。",m:[45,40,15],lbl:["医科及重点45%","公办/双非40%","其他15%"],note:"临床、注册、QC需求稳定。"},
+    food:{title:"酿酒 / 食品 / 饮料指南",time:"秋招9-11月，春招3-4月补录。",school:"四川轻化工、茅台学院等对口双非优势大。",degree:"核心操作岗本科为主，技术管理硕士上升。",m:[25,55,20],lbl:["985/211约25%","公办/对口55%","其他20%"],note:"专业匹配度最关键。"},
+    arts:{title:"文科 / 传媒 / 出版指南",time:"秋招10-11月网申集中。",school:"外语/传媒/师范及综合大学中文新闻为主。",degree:"头部编辑硕士起，新媒体/地方公司本科机会多。",m:[40,40,20],lbl:["重点及专业强校40%","公办本科40%","其他20%"],note:"作品集与实习经历权重大。"},
+    fin:{title:"银行 / 金融指南",time:"秋招9-12月，春招次年3-4月补录。",school:"财经双非是本科主力，管培硕士化明显。",degree:"柜员/营销本科可投，管培多硕士起。",m:[45,40,15],lbl:["985/211约45%","财经/公办40%","其他15%"],note:"提前准备行测与金融基础。"},
+    sme:{title:"中小企业 / 专精特新指南",time:"秋招9-11月、春招3-4月，全年滚动多。",school:"公办本科/对口双非主力，重实操。",degree:"本科岗位约70%，测试/实施/工艺/销售多。",m:[15,65,20],lbl:["985/211约15%","公办/双非65%","其他20%"],note:"只走官网/官方平台，拒绝培训费、押金、培训贷、付费内推。"}
+  };
+  const STATUS_LIST = ["未投递","已投递","笔试","面试","Offer"];
+  const STORE_KEY = "campus_apply_v2";
   let statusMap = {};
-  try { statusMap = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
-  const STATES = ["未投递","已投递","笔试","面试","Offer"];
-  const save = () => localStorage.setItem(KEY, JSON.stringify(statusMap));
-
-  function addTags(){
-    document.querySelectorAll("a.card").forEach(card => {
-      if (card.querySelector(".apply-tag")) return;
-      const href = card.getAttribute("href") || "";
-      const name = card.querySelector(".name")?.textContent.trim() || href;
-      const key = href + "|" + name;
-      const tag = document.createElement("span");
-      tag.className = "apply-tag";
-      tag.textContent = statusMap[key] || "未投递";
-      tag.style.cssText = "display:inline-block;margin-top:8px;margin-left:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:#e2e8f0;color:#334155;cursor:pointer;";
-      tag.onclick = e => {
-        e.preventDefault(); e.stopPropagation();
-        const now = statusMap[key] || "未投递";
-        const next = STATES[(STATES.indexOf(now) + 1) % STATES.length];
-        statusMap[key] = next; tag.textContent = next; save();
-      };
-      card.appendChild(tag);
-    });
-  }
-
-  // 3. 导出/重置按钮
-  const box = document.querySelector(".search-box");
-  if (box && !document.getElementById("applyTools")) {
-    const wrap = document.createElement("div");
-    wrap.id = "applyTools";
-    wrap.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;align-items:center;";
-    wrap.innerHTML = `<button id="exportApply" style="padding:9px 12px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;cursor:pointer;font-size:13px;">导出投递记录</button>
-    <button id="resetApply" style="padding:9px 12px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;cursor:pointer;font-size:13px;">重置状态</button>`;
-    box.parentNode.insertBefore(wrap, box.nextSibling);
-
-    document.getElementById("exportApply").onclick = () => {
-      const rows = [["公司/入口","链接","状态"]];
-      document.querySelectorAll("a.card").forEach(c => {
-        const href = c.getAttribute("href") || "";
-        const name = c.querySelector(".name")?.textContent.trim() || "";
-        rows.push([name, href, statusMap[href + "|" + name] || "未投递"]);
-      });
-      const csv = "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"}));
-      a.download = "校招投递记录.csv"; a.click();
+  try { statusMap = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e){}
+  const saveStatus = () => localStorage.setItem(STORE_KEY, JSON.stringify(statusMap));
+  let activeCat = "all", searchKw = "";function renderSidebar(){
+  const sb = $("sidebar");
+  RAW.cats.forEach(c => {
+    const count = c.key === "all" ? companies.length : companies.filter(x => x.cat === c.key).length;
+    const btn = document.createElement("button");
+    btn.className = "cat-btn" + (c.key === "all" ? " active" : "");
+    btn.dataset.cat = c.key;
+    btn.innerHTML = `<span>${c.name}</span><span class="badge">${count}</span>`;
+    btn.onclick = () => {
+      activeCat = c.key;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCat));
+      renderAll();
     };
-    document.getElementById("resetApply").onclick = () => {
-      if (!confirm("确定清空所有投递状态？")) return;
-      statusMap = {}; save();
-      document.querySelectorAll(".apply-tag").forEach(t => t.textContent = "未投递");
+    sb.appendChild(btn);
+  });
+}
+function renderGuide(){
+  const g = GUIDES[activeCat] || GUIDES.all;
+  const metrics = g.m ? `<div class="metrics-grid">
+    <div class="metric-card"><div class="metric-label">院校层次参考</div>
+    <div class="metric-bar"><div class="metric-seg high" style="width:${g.m[0]}%"></div><div class="metric-seg mid" style="width:${g.m[1]}%"></div><div class="metric-seg low" style="width:${g.m[2]}%"></div></div>
+    <div class="metric-note">${g.lbl[0]} · ${g.lbl[1]} · ${g.lbl[2]}</div></div>
+    <div class="metric-card"><div class="metric-label">关键提醒</div>
+    <div class="metric-note"><strong>时间：</strong>${g.time}</div>
+    <div class="metric-note"><strong>院校：</strong>${g.school}</div>
+    <div class="metric-note"><strong>学历：</strong>${g.degree}</div>
+    <div class="metric-note" style="margin-top:4px;">${g.note}</div></div></div>` : "";
+  $("guidePanel").innerHTML = `<h3>📌 ${g.title}</h3><p>${g.note}</p>${metrics}`;
+}
+const getStatus = item => statusMap[item.href]?.st || "未投递";
+const getNote = item => statusMap[item.href]?.note || "";
+function matchFilters(item){
+  const kw = searchKw.toLowerCase();
+  const text = `${item.name} ${item.dir} ${item.major} ${item.degree} ${item.school} ${catMap[item.cat]||""}`.toLowerCase();
+  if (kw && !text.includes(kw)) return false;
+  if (activeCat !== "all" && item.cat !== activeCat) return false;
+  const deg = $("fDegree").value;
+  if (deg === "bachelor" && !/本科|不限/.test(item.degree)) return false;
+  if (deg === "master" && !/硕士|硕博/.test(item.degree)) return false;
+  const sch = $("fSchool").value;
+  if (sch === "friendly" && !/双非|公办|不限|广泛|较广|友好|对口/.test(item.school)) return false;
+  if (sch === "elite" && !/985|211|重点|强校|目标校/.test(item.school)) return false;
+  const st = $("fStatus").value;
+  if (st !== "all" && getStatus(item) !== st) return false;
+  return true;
+}
+  function renderStats(){
+  const counts = {"未投递":0,"已投递":0,"笔试":0,"面试":0,"Offer":0};
+  companies.forEach(c => { const s = getStatus(c); counts[s] = (counts[s]||0) + 1; });
+  $("statsBar").innerHTML = `<span class="stat-chip">总入口 ${companies.length}</span><span class="stat-chip">已投递 ${counts["已投递"]}</span><span class="stat-chip">笔试 ${counts["笔试"]}</span><span class="stat-chip">面试 ${counts["面试"]}</span><span class="stat-chip">Offer ${counts["Offer"]}</span>`;
+}
+function renderCards(){
+  const grid = $("cardGrid");
+  grid.innerHTML = "";
+  const list = companies.filter(matchFilters);
+  $("currentTitle").textContent = catMap[activeCat] || "全部入口";
+  $("currentCount").textContent = `共 ${list.length} 个入口`;
+  $("emptyState").style.display = list.length ? "none" : "block";
+  list.forEach(item => {
+    const st = getStatus(item), stIdx = STATUS_LIST.indexOf(st), note = getNote(item);
+    const a = document.createElement("a");
+    a.className = "card"; a.href = item.href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.innerHTML = `<div class="name">${item.name}</div><div class="note">${item.dir}</div>
+      <div class="tags"><span class="major-tag">适合专业：${item.major}</span><span class="pill">${item.degree}</span><span class="pill">${item.school}</span></div>
+      <div class="card-foot"><span class="url">${item.host}</span><span class="apply-tag s${stIdx}" data-href="${item.href}">${st}</span><button class="note-btn" data-note="${item.href}">${note ? "备注：" + note.slice(0,12) : "添加备注"}</button></div>`;
+    grid.appendChild(a);
+  });
+  grid.querySelectorAll(".apply-tag").forEach(tag => {
+    tag.onclick = e => {
+      e.preventDefault(); e.stopPropagation();
+      const href = tag.dataset.href, cur = statusMap[href]?.st || "未投递";
+      const next = STATUS_LIST[(STATUS_LIST.indexOf(cur) + 1) % STATUS_LIST.length];
+      statusMap[href] = { ...(statusMap[href]||{}), st: next, updated: new Date().toISOString().slice(0,10) };
+      saveStatus(); renderAll();
     };
-  }
-
-  addTags();
-  document.addEventListener("click", () => setTimeout(addTags, 60));
-})();
-</script>
-<script>
-(function(){
-  // 1. 删除右边重复的卡片（按链接去重）
-  const seen = new Set();
-  document.querySelectorAll("#cardGrid a.card").forEach(a => {
-    const key = (a.getAttribute("href") || a.textContent).trim();
-    if (seen.has(key)) a.remove();
-    else seen.add(key);
   });
-
-  // 2. 删除左边重复的分类按钮，只留一个
-  const smeBtns = document.querySelectorAll('#sidebar .cat-btn[data-cat="sme"]');
-  smeBtns.forEach((b, i) => { if (i > 0) b.remove(); });
-
-  // 3. 重新统计数量并刷新显示
-  const total = document.querySelectorAll("#cardGrid a.card").length;
-  const smeCount = document.querySelectorAll('#cardGrid a.card[data-cat="sme"]').length;
-  const allBadge = document.getElementById("count-all");
-  const smeBadge = document.querySelector('#sidebar .cat-btn[data-cat="sme"] .badge');
-  if (allBadge) allBadge.textContent = total;
-  if (smeBadge) smeBadge.textContent = smeCount;
-})();
-</script>
-  <script>
-(function(){
-  // ===== 1. 定义新分类 =====
-  const NEW_CATS = {
-    lang:    "英语 / 翻译 / 外语",
-    geo_bio: "地理 / 生物 / 环境 / 农林",
-    acc:     "会计 / 审计 / 财务",
-    sport:   "体育 / 运动 / 赛事",
-    fmcg:    "快消 / 零售 / 物流 / 综合"
-  };
-
-  const sidebar = document.getElementById("sidebar");
-  const cardGrid = document.getElementById("cardGrid");
-  if (!sidebar || !cardGrid) return;
-
-  // ===== 2. 注入新分类按钮 =====
-  Object.entries(NEW_CATS).forEach(([key, name]) => {
-    if (!sidebar.querySelector(`[data-cat="${key}"]`)) {
-      sidebar.insertAdjacentHTML("beforeend",
-        `<button class="cat-btn" data-cat="${key}">${name} <span class="badge" id="count-${key}">0</span></button>`
-      );
-    }
+  grid.querySelectorAll(".note-btn").forEach(btn => {
+    btn.onclick = e => {
+      e.preventDefault(); e.stopPropagation();
+      const href = btn.dataset.note, cur = statusMap[href]?.note || "";
+      const val = prompt("输入投递备注（岗位/截止日期/面试时间等）：", cur);
+      if (val === null) return;
+      statusMap[href] = { ...(statusMap[href]||{st:"未投递"}), note: val.trim() };
+      saveStatus(); renderAll();
+    };
   });
-
-  // ===== 3. 新企业数据（含适合专业标签） =====
-  const NEW_COMPANIES = [
-    // 英语 / 翻译 / 外语
-    { cat:"lang", name:"外研社（外语教学与研究出版社）", note:"英语、翻译、国际中文教育", href:"https://www.fltrp.com/recruit" },
-    { cat:"lang", name:"中交一公局集团（海外分公司）", note:"英语、翻译、外国语言文学", href:"https://job.ccccltd.cn" },
-    { cat:"lang", name:"中冶东方工程技术有限公司", note:"英语笔译/口译、外国语言文学", href:"https://recruit.mcc.com.cn" },
-    { cat:"lang", name:"山东电工电气集团", note:"英语、商务英语、外语类", href:"https://campus.sdeeg.com" },
-    { cat:"lang", name:"国轩高科", note:"英语、德语、西班牙语、法语等语言类", href:"https://gotion.zhiye.com/campus" },
-    { cat:"lang", name:"雀巢（中国）", note:"英语、新闻传播、翻译、国际商务", href:"https://www.nestle.com.cn/jobs" },
-    { cat:"lang", name:"山东能源集团", note:"英语、外语类、计算机", href:"https://zhaopin.shandong-energy.com/recruit" },
-
-    // 地理 / 生物 / 环境 / 农林
-    { cat:"geo_bio", name:"北京镜朗生态科技", note:"生态学、地理信息科学、园林、环境工程", href:"http://mp.weixin.qq.com/s?__biz=MzU0NjkwOTU2OA==&mid=2247583013&idx=3&sn=275329a3155b3806f3563becd077c91b" },
-    { cat:"geo_bio", name:"中国电建集团", note:"地理科学类、生物科学类、地质类、环境类", href:"https://zhaopin.powerchina.cn/index" },
-    { cat:"geo_bio", name:"深圳诺普信作物科学", note:"农学、生物、植保、人文社科、外语", href:"https://noposion.zhiye.com/" },
-
-    // 会计 / 审计 / 财务
-    { cat:"acc", name:"普华永道（PwC）", note:"审计、税务、咨询 · 不限专业", href:"https://www.pwccn.com/zh/careers.html" },
-    { cat:"acc", name:"安永（EY）", note:"审计、税务、咨询 · 财会金融管理优先", href:"https://careers.ey.com.cn/#/" },
-    { cat:"acc", name:"德勤（Deloitte）", note:"审计、税务、咨询 · 不限专业", href:"https://www.deloitte.com/cn/zh/careers.html" },
-    { cat:"acc", name:"立信会计师事务所", note:"审计员 · 会计审计优先 · 本科180人", href:"https://bdochina.zhiye.com/campus" },
-
-    // 体育 / 运动 / 赛事
-    { cat:"sport", name:"中乔体育", note:"体育用品 · 不限专业 · 本科", href:"https://job.ncss.cn/student/m/jobs/LpJxqj1fpmbgiBqWJxGwk2/detail.html" },
-    { cat:"sport", name:"韶音科技", note:"赛事&运动合作专员 · 体育管理/市场营销优先", href:"https://hr.shokz.com.cn" },
-    { cat:"sport", name:"北京康比特体育科技", note:"体育学类、食品科学、工商管理、生物学", href:"https://24365.beijing.smartedu.cn/" },
-    { cat:"sport", name:"凯乐石（KAILAS）", note:"户外运动品牌 · 本科及以上", href:"https://www.kailas.com.cn/" },
-
-    // 快消 / 零售 / 物流 / 综合
-    { cat:"fmcg", name:"农夫山泉", note:"市场营销、生产运营、食品科学", href:"https://www.nongfuspring.com/" },
-    { cat:"fmcg", name:"康师傅", note:"生产制造、市场营销 · 食品饮料", href:"https://www.masterkong.com.cn/" },
-    { cat:"fmcg", name:"达能亚太", note:"食品饮料 · 市场、供应链、职能", href:"https://www.danone.com.cn/" },
-    { cat:"fmcg", name:"华润万象生活", note:"物业管理、商业运营、城市空间", href:"https://www.crmixc.com/" },
-    { cat:"fmcg", name:"顺丰速运", note:"物流、供应链、市场、职能", href:"https://hr.sf-express.com/" }
-  ];
-
-  // ===== 4. 注入企业卡片 =====
-  const added = [];
-  NEW_COMPANIES.forEach(item => {
+}
+function renderAll(){ renderGuide(); renderStats(); renderCards(); }
+    $("exportCsv").onclick = () => {
+    const rows = [["分类","企业名称","岗位方向","适合专业","学历要求","院校友好度","官网链接","投递状态","备注","更新时间"]];
+    companies.forEach(c => {
+      const rec = statusMap[c.href] || {};
+      rows.push([catMap[c.cat]||c.cat, c.name, c.dir, c.major, c.degree, c.school, c.href, rec.st||"未投递", rec.note||"", rec.updated||""]);
+    });
+    const csv = "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
-    a.className = "card";
-    a.dataset.cat = item.cat;
-    a.href = item.href;
-    a.target = "_blank";
-    a.dataset.major = item.note;
-    const host = item.href.replace(/^https?:\/\//,"").split("/")[0];
-    a.innerHTML = `<div class="name">${item.name}</div><div class="note">${item.note}</div><span class="url">${host}</span>`;
-    cardGrid.appendChild(a);
-    added.push(a);
-  });
-
-  // ===== 5. 给所有卡片统一加“适合专业”标签 =====
-  document.querySelectorAll("#cardGrid a.card").forEach(card => {
-    if (card.querySelector(".major-tag")) return;
-    const major = card.dataset.major || card.querySelector(".note")?.textContent || "";
-    if (!major) return;
-    const span = document.createElement("span");
-    span.className = "major-tag";
-    span.textContent = "适合专业：" + major.slice(0, 40);
-    span.style.cssText = "display:block;margin-top:6px;font-size:11px;color:#2563eb;background:#eff6ff;padding:2px 8px;border-radius:6px;";
-    card.appendChild(span);
-  });
-
-  // ===== 6. 更新数量角标 =====
-  const allCards = document.querySelectorAll("#cardGrid a.card");
-  const allBadge = document.getElementById("count-all");
-  if (allBadge) allBadge.textContent = allCards.length;
-  Object.keys(NEW_CATS).forEach(k => {
-    const badge = document.getElementById("count-" + k);
-    if (badge) badge.textContent = document.querySelectorAll(`#cardGrid a.card[data-cat="${k}"]`).length;
-  });
-
-  // ===== 7. 让新分类可点击筛选 =====
-  sidebar.querySelectorAll(".cat-btn").forEach(btn => {
-    if (btn.dataset.bound) return;
-    btn.dataset.bound = "1";
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const cat = btn.dataset.cat;
-      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
-      let visible = 0;
-      document.querySelectorAll("#cardGrid a.card").forEach(card => {
-        const catOk = cat === "all" || card.dataset.cat === cat;
-        const text = (card.innerText + " " + (card.dataset.major||"")).toLowerCase();
-        const kwOk = !kw || text.includes(kw);
-        const show = catOk && kwOk;
-        card.style.display = show ? "block" : "none";
-        if (show) visible++;
-      });
-      document.getElementById("currentTitle").textContent = btn.textContent.replace(/\d+$/,"").trim();
-      document.getElementById("currentCount").textContent = `共 ${visible} 个入口`;
-    });
-  });
-
-  // ===== 8. 让搜索支持专业名称 =====
-  const search = document.getElementById("searchInput");
-  if (search && !search.dataset.majorBound) {
-    search.dataset.majorBound = "1";
-    search.addEventListener("input", () => {
-      const kw = search.value.trim().toLowerCase();
-      let visible = 0;
-      const activeCat = document.querySelector(".cat-btn.active")?.dataset.cat || "all";
-      document.querySelectorAll("#cardGrid a.card").forEach(card => {
-        const catOk = activeCat === "all" || card.dataset.cat === activeCat;
-        const text = (card.innerText + " " + (card.dataset.major||"")).toLowerCase();
-        const show = catOk && (!kw || text.includes(kw));
-        card.style.display = show ? "block" : "none";
-        if (show) visible++;
-      });
-      document.getElementById("currentCount").textContent = `共 ${visible} 个入口`;
-    });
-  }
-})();
-</script>
-  <script>
-(function(){
-  const EXTRA_CATS = {
-    law:      "法学 / 律所 / 合规",
-    tourism:  "旅游 / 酒店 / 文旅",
-    auto:     "新能源 / 车企",
-    semi:     "半导体 / 集成电路 / 电子",
-    telecom:  "通信 / 运营商 / 电网",
-    game:     "游戏 / 动漫 / 数字内容",
-    chem:     "化工 / 材料 / 新能源材料",
-    water:    "水利 / 电力 / 能源",
-    aero:     "航空航天 / 民航 / 军工",
-    museum:   "文博 / 考古 / 博物馆",
-    estate:   "地产 / 建筑 / 工程"
+    a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"}));
+    a.download = "校招投递记录.csv"; a.click();
   };
-
-  const sidebar = document.getElementById("sidebar");
-  const cardGrid = document.getElementById("cardGrid");
-  if (!sidebar || !cardGrid) return;
-
-  Object.entries(EXTRA_CATS).forEach(([key, name]) => {
-    if (!sidebar.querySelector(`[data-cat="${key}"]`)) {
-      sidebar.insertAdjacentHTML("beforeend",
-        `<button class="cat-btn" data-cat="${key}">${name} <span class="badge" id="count-${key}">0</span></button>`
-      );
-    }
-  });
-
-  const EXTRA_COMPANIES = [
-    // 法学 / 律所 / 合规
-    { cat:"law", name:"比亚迪（法学类）", note:"法学类、外国语言文学、工商管理、新闻传播、设计学", href:"https://job.byd.com/portal/pc/#/school/schoolSangfor" },
-    { cat:"law", name:"京东方科技集团（职能类）", note:"法学、会计学、职能支持", href:"https://campus.boe.com/" },
-    { cat:"law", name:"中建八局第二建设有限公司", note:"法务、工程管理、土木、职能类", href:"https://2b.cscec8b.com.cn/" },
-    { cat:"law", name:"安东油田服务集团", note:"法律、人力资源、供应链、语言类（阿语/法语/俄语/印尼语/英语）", href:"https://www.antonoil.com/" },
-
-    // 旅游 / 酒店 / 文旅
-    { cat:"tourism", name:"中国旅游集团（央企）", note:"旅游管理、工商管理、法学、文史哲、艺术学、计算机", href:"https://ctg.zhaopin.com/" },
-    { cat:"tourism", name:"四川省旅游投资集团", note:"旅游管理、酒店管理、文旅运营、职能类", href:"https://www.scsltjt.com/" },
-
-    // 新能源 / 车企
-    { cat:"auto", name:"比亚迪（本硕博）", note:"机械、计算机、电气、法学、外语、工商管理、新闻传播、设计", href:"https://job.byd.com/" },
-    { cat:"auto", name:"蔚来（区域公司）", note:"销售顾问、交付运营、空间运营、售后服务 · 专业不限", href:"https://www.nio.com/careers" },
-    { cat:"auto", name:"小鹏汽车（营销服）", note:"专业不限 · 市场营销、工商管理、旅游管理、心理学优先", href:"https://xiaopeng.jobs.feishu.cn/campus/" },
-    { cat:"auto", name:"北汽新能源", note:"机械、车辆、自动化、电气、市场营销、会计学、新媒体", href:"https://www.bjev.com.cn/" },
-    { cat:"auto", name:"凯翼汽车", note:"计算机、人工智能、车辆、机械、材料、能源动力", href:"https://www.kaiyihome.com/" },
-
-    // 半导体 / 集成电路 / 电子
-    { cat:"semi", name:"中芯国际", note:"工艺工程、智能制造、质量管理、职能支持 · 本科起", href:"https://smics.zhiye.com/campus" },
-    { cat:"semi", name:"长江存储", note:"芯片设计、生产制造、封装测试、系统解决方案", href:"https://ymtc.zhiye.com/" },
-    { cat:"semi", name:"北方集成电路技术创新中心", note:"集成电路、微电子、材料、物理、化学 · 本科及以上", href:"https://campus.51job.com/STIC2026" },
-    { cat:"semi", name:"乐鑫科技", note:"ATE开发、IC设计、嵌入式 · 电子信息类本科起", href:"https://www.espressif.com/zh-hans/company/careers" },
-
-    // 通信 / 运营商 / 电网
-    { cat:"telecom", name:"中国移动", note:"通信、计算机、数学、统计学、经济学、公共管理", href:"https://job.10086.cn" },
-    { cat:"telecom", name:"中国联通（北京）", note:"计算机类、通信、电子信息 · 本科及以上", href:"https://bjlt2026.zhaopin.com/" },
-    { cat:"telecom", name:"中国电信", note:"通信、计算机、电子信息、自动化、数学、统计学", href:"http://www.chinatelecom.com.cn/zp/" },
-    { cat:"telecom", name:"国家电网", note:"电气工程、水利水电、能源动力、会计学、档案学", href:"https://zhaopin.sgcc.com.cn/" },
-
-    // 游戏 / 动漫 / 数字内容
-    { cat:"game", name:"米哈游", note:"游戏策划、程序、美术、运营、平台职能 · 专业不限岗位多", href:"https://campus.mihoyo.com/" },
-    { cat:"game", name:"诗悦网络", note:"美术学类、设计学类、游戏研发、发行", href:"https://campus.shiyue.com/" },
-    { cat:"game", name:"搜狐畅游", note:"游戏策划、美术、技术、运营", href:"https://campus.cyou.com/" },
-
-    // 化工 / 材料 / 新能源材料
-    { cat:"chem", name:"华友钴业", note:"材料类、化工类、化学、应用化学 · 本科以上 · 招500人", href:"https://huayou.zhiye.com/" },
-    { cat:"chem", name:"宁德时代", note:"电化学、材料、化工、电气、机械、自动化 · 本科起", href:"https://catl.zhiye.com/" },
-    { cat:"chem", name:"三棵树", note:"材料、高分子、化工、化学", href:"https://www.3treesgroup.com/" },
-    { cat:"chem", name:"邦普循环", note:"不限专业 · 本科及以上 · 电池循环利用", href:"https://www.brunp.com.cn/" },
-
-    // 水利 / 电力 / 能源
-    { cat:"water", name:"雅砻江流域水电", note:"电气、自动化、能源与动力、计算机、通信、控制", href:"https://www.ylhdc.com.cn/" },
-    { cat:"water", name:"中国电建贵阳院", note:"水利水电、电气、土木、测绘、英语六级", href:"https://www.ghidri.com.cn/" },
-    { cat:"water", name:"中铁水利设计", note:"水利水电工程、电气工程及其自动化", href:"https://www.crssdi.com/" },
-    { cat:"water", name:"中核汇能", note:"风电、光伏、水电、储能、电气、能源动力", href:"https://www.cnnchn.com.cn/" },
-
-    // 航空航天 / 民航 / 军工
-    { cat:"aero", name:"东方航空技术", note:"飞机维修工程师 · 航空类、交通运输、机械、自动化、材料 · 本科起", href:"http://job.ceair.com" },
-    { cat:"aero", name:"中国航发南方工业", note:"航空航天类、机械、材料、电气、电子信息 · 本科起", href:"https://nfgy.zhiye.com/" },
-    { cat:"aero", name:"中国航发动力", note:"航空发动机、机械、材料、电气、自动化 · 本科起", href:"https://xaec.zhiye.com" },
-    { cat:"aero", name:"飞亚达（航空工业）", note:"研发技术、运营管理 · 本科及以上", href:"https://www.fiyta.com.cn/" },
-
-    // 文博 / 考古 / 博物馆
-    { cat:"museum", name:"国家文物局考古研究中心", note:"考古学、文物与博物馆学、历史学、科技考古", href:"http://www.uch-china.com/" },
-    { cat:"museum", name:"恭王府博物馆", note:"数字技术、法务、资产管理、人力资源 · 应届生公开招聘", href:"http://xyzp.51job.com/gwf2026" },
-    { cat:"museum", name:"四川省文物考古研究院", note:"考古、文博、文物保护、石窟寺保护", href:"https://www.scpta.com.cn/" },
-
-    // 地产 / 建筑 / 工程
-    { cat:"estate", name:"北京建工集团", note:"土木、结构、工程管理、工程造价、测绘、安全工程", href:"https://www.bcegc.com/" },
-    { cat:"estate", name:"太古地产（商业地产人才计划）", note:"土建、机电、建筑学、结构工程 · 本科及以上", href:"https://www.swireproperties.com/zh-cn/careers/" },
-    { cat:"estate", name:"中建深圳装饰", note:"土木、建筑、智能建造、工程管理、工程造价、安全工程", href:"https://www.cscecszs.com.cn/" },
-    { cat:"estate", name:"中建一局建设发展", note:"土木、智能建造、工程管理、电气、给排水、安全工程", href:"http://www.chinaonebuild.com/" }
-  ];
-
-  const added = [];
-  EXTRA_COMPANIES.forEach(item => {
-    const a = document.createElement("a");
-    a.className = "card";
-    a.dataset.cat = item.cat;
-    a.dataset.major = item.note;
-    a.href = item.href;
-    a.target = "_blank";
-    const host = item.href.replace(/^https?:\/\//, "").split("/")[0];
-    a.innerHTML = `<div class="name">${item.name}</div><div class="note">${item.note}</div><span class="url">${host}</span>`;
-    cardGrid.appendChild(a);
-    added.push(a);
-  });
-
-  // 给所有卡片统一补专业标签（包括之前未标记的）
-  document.querySelectorAll("#cardGrid a.card").forEach(card => {
-    if (card.querySelector(".major-tag")) return;
-    const major = card.dataset.major || card.querySelector(".note")?.textContent || "";
-    if (!major) return;
-    const span = document.createElement("span");
-    span.className = "major-tag";
-    span.textContent = "适合专业：" + major.slice(0, 50);
-    span.style.cssText = "display:block;margin-top:6px;font-size:11px;color:#2563eb;background:#eff6ff;padding:2px 8px;border-radius:6px;";
-    card.appendChild(span);
-  });
-
-  // 更新角标
-  const allBadge = document.getElementById("count-all");
-  if (allBadge) allBadge.textContent = document.querySelectorAll("#cardGrid a.card").length;
-  Object.keys(EXTRA_CATS).forEach(k => {
-    const badge = document.getElementById("count-" + k);
-    if (badge) badge.textContent = document.querySelectorAll(`#cardGrid a.card[data-cat="${k}"]`).length;
-  });
-
-  // 兼容现有分类筛选 + 搜索
-  function refreshView() {
-    const activeBtn = document.querySelector(".cat-btn.active");
-    const cat = activeBtn?.dataset.cat || "all";
-    const kw = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-    let visible = 0;
-    document.querySelectorAll("#cardGrid a.card").forEach(card => {
-      const catOk = cat === "all" || card.dataset.cat === cat;
-      const text = (card.innerText + " " + (card.dataset.major || "")).toLowerCase();
-      const kwOk = !kw || text.includes(kw);
-      const show = catOk && kwOk;
-      card.style.display = show ? "block" : "none";
-      if (show) visible++;
-    });
-    const cTitle = document.getElementById("currentTitle");
-    if (cTitle) cTitle.textContent = activeBtn ? activeBtn.textContent.replace(/\d+$/, "").trim() : "全部入口";
-    const cCount = document.getElementById("currentCount");
-    if (cCount) cCount.textContent = `共 ${visible} 个入口`;
-  }
-
-  sidebar.querySelectorAll(".cat-btn").forEach(btn => {
-    if (btn.dataset.extBound) return;
-    btn.dataset.extBound = "1";
-    btn.addEventListener("click", () => {
-      sidebar.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      refreshView();
-    });
-  });
-
-  const search = document.getElementById("searchInput");
-  if (search && !search.dataset.extBound) {
-    search.dataset.extBound = "1";
-    search.addEventListener("input", refreshView);
-  }
+  $("resetStatus").onclick = () => {
+    if (!confirm("确定清空所有投递状态与备注？")) return;
+    statusMap = {}; saveStatus(); renderAll();
+  };
+  $("importBtn").onclick = () => $("importFile").click();
+  $("importFile").onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const txt = reader.result;
+        if (f.name.endsWith(".json")) { statusMap = { ...statusMap, ...JSON.parse(txt) }; }
+        else {
+          const lines = txt.replace(/^\uFEFF/,"").split(/\r?\n/).filter(Boolean);
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].match(/("([^"]|"")*"|[^,]*)/g)?.filter((_, idx) => idx % 2 === 0) || [];
+            const clean = s => (s||"").replace(/^"|"$/g,"").replace(/""/g,'"');
+            const href = clean(cols[6]);
+            if (href) statusMap[href] = { st: clean(cols[7])||"未投递", note: clean(cols[8]), updated: clean(cols[9]) };
+          }
+        }
+        saveStatus(); renderAll(); alert("导入完成");
+      } catch(err) { alert("文件格式有误，请使用本页导出的 CSV 或 JSON"); }
+    };
+    reader.readAsText(f); e.target.value = "";
+  };
+  $("searchInput").addEventListener("input", e => { searchKw = e.target.value.trim(); renderCards(); });
+  ["fDegree","fSchool","fStatus"].forEach(id => $(id).addEventListener("change", renderCards));
+  renderSidebar(); renderAll();
 })();
 </script>
+<script src="./ai-widget.js"></script>
 </body>
 </html>
-<script src="./ai-widget.js"></script>
