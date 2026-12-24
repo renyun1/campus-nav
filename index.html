@@ -26,7 +26,8 @@
   .cat-btn:hover{background:#f8fafc}
   .cat-btn.active{background:var(--primary-light);color:var(--primary);font-weight:600}
   .badge{font-size:11px;background:#e2e8f0;color:#475569;padding:1px 6px;border-radius:999px}
-  .cat-btn.active .badge{background:var(--primary);color:#fff}  .main-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .cat-btn.active .badge{background:var(--primary);color:#fff}
+    .main-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
   .main-head h2{font-size:17px;margin:0}
   .main-head span{font-size:12px;color:var(--muted)}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -61,7 +62,6 @@
   .empty{display:none;text-align:center;padding:40px 16px;color:var(--muted);background:#fff;border:1px dashed var(--border);border-radius:12px;margin-top:12px}
   footer{max-width:1180px;margin:20px auto 40px;padding:0 20px;font-size:11px;color:var(--muted);line-height:1.6}
   @media(max-width:768px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding:8px}.aside-title{display:none}.cat-btn{width:auto;white-space:nowrap;margin-bottom:0}}
-  @media print{header,aside,.filters,.top-btns,.guide-panel,.stats{display:none!important}.layout{display:block}}
 </style>
 </head>
 <body>
@@ -83,12 +83,50 @@
     </div>
   </div>
 </header>
+
 <div class="layout">
-  <aside id="sidebar"><div class="aside-title">按专业 / 行业分类</div></aside>
+  <aside id="sidebar">
+    <div class="aside-title">按专业 / 行业分类</div>
+  </aside>
+
   <main>
-    <div class="main-head"><h2 id="currentTitle">全部入口</h2><span id="currentCount"></span></div>
+    <div class="main-head">
+      <h2 id="currentTitle">全部入口</h2>
+      <span id="currentCount"></span>
+    </div>
+
     <div class="filters">
-      <select id="fDegree"><option value="all">学历：全部</option><option value="bachelor">本科可投</option><option value="master">硕士 / 硕博</option></se<script src="./data.js"></script>
+      <select id="fDegree">
+        <option value="all">学历：全部</option>
+        <option value="bachelor">本科可投</option>
+        <option value="master">硕士 / 硕博</option>
+      </select>
+      <select id="fSchool">
+        <option value="all">院校：全部</option>
+        <option value="friendly">双非 / 公办本科友好</option>
+        <option value="elite">985/211 / 重点优先</option>
+      </select>
+      <select id="fStatus">
+        <option value="all">状态：全部</option>
+        <option value="未投递">未投递</option>
+        <option value="已投递">已投递</option>
+        <option value="笔试">笔试</option>
+        <option value="面试">面试</option>
+        <option value="Offer">Offer</option>
+      </select>
+    </div>
+
+    <div class="stats" id="statsBar"></div>
+    <div class="guide-panel" id="guidePanel"></div>
+    <div class="grid" id="cardGrid"></div>
+    <div class="empty" id="emptyState">没有找到匹配的企业或专业，换个关键词或筛选条件试试。</div>
+  </main>
+</div>
+
+<footer>
+  提示：校招时间线、院校比例与岗位要求为近年公开信息整理，仅供参考，请以各企业当年官网公告为准。仅通过官网/官方平台投递，凡要求交纳培训费、押金、内推费或办理培训贷的，请立即停止并核实。
+</footer>
+<script src="./data.js"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
@@ -98,6 +136,7 @@
     id:i, cat:r[0], name:r[1], dir:r[2], major:r[3], degree:r[4], school:r[5], href:r[6],
     host:r[6].replace(/^https?:\/\//,"").split("/")[0]
   }));
+
   const GUIDES = {
     all:{title:"校招通用指南",time:"互联网7-10月；央企国企9-11月；银行9-12月；春招次年3-4月补录。",school:"不同行业门槛差异大，先选赛道再看院校。",degree:"本科与硕士均有通道，研发/管培硕士占比高。",m:[30,50,20],lbl:["985/211约30%","公办/双非约50%","其他约20%"],note:"顶部搜索框可直接输入专业名称跨分类查找。"},
     cs:{title:"计算机 / 互联网指南",time:"7-8月提前批，9-10月正式批；暑期实习转正是核心。",school:"985/211及目标校优先，双非窗口集中在深大等。",degree:"核心研发硕士为主，本科多流向测试/产品/运营/销服。",m:[70,22,8],lbl:["重点/目标校70%","公办/双非22%","其他8%"],note:"AI、大模型方向扩招明显。"},
@@ -108,13 +147,16 @@
     fin:{title:"银行 / 金融指南",time:"秋招9-12月，春招次年3-4月补录。",school:"财经双非是本科主力，管培硕士化明显。",degree:"柜员/营销本科可投，管培多硕士起。",m:[45,40,15],lbl:["985/211约45%","财经/公办40%","其他15%"],note:"提前准备行测与金融基础。"},
     sme:{title:"中小企业 / 专精特新指南",time:"秋招9-11月、春招3-4月，全年滚动多。",school:"公办本科/对口双非主力，重实操。",degree:"本科岗位约70%，测试/实施/工艺/销售多。",m:[15,65,20],lbl:["985/211约15%","公办/双非65%","其他20%"],note:"只走官网/官方平台，拒绝培训费、押金、培训贷、付费内推。"}
   };
+
   const STATUS_LIST = ["未投递","已投递","笔试","面试","Offer"];
   const STORE_KEY = "campus_apply_v2";
   let statusMap = {};
   try { statusMap = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e){}
   const saveStatus = () => localStorage.setItem(STORE_KEY, JSON.stringify(statusMap));
-  let activeCat = "all", searchKw = "";function renderSidebar(){
+  let activeCat = "all", searchKw = "";
+  function renderSidebar(){
   const sb = $("sidebar");
+  if (!sb) return;
   RAW.cats.forEach(c => {
     const count = c.key === "all" ? companies.length : companies.filter(x => x.cat === c.key).length;
     const btn = document.createElement("button");
@@ -129,7 +171,10 @@
     sb.appendChild(btn);
   });
 }
+
 function renderGuide(){
+  const gp = $("guidePanel");
+  if (!gp) return;
   const g = GUIDES[activeCat] || GUIDES.all;
   const metrics = g.m ? `<div class="metrics-grid">
     <div class="metric-card"><div class="metric-label">院校层次参考</div>
@@ -140,37 +185,43 @@ function renderGuide(){
     <div class="metric-note"><strong>院校：</strong>${g.school}</div>
     <div class="metric-note"><strong>学历：</strong>${g.degree}</div>
     <div class="metric-note" style="margin-top:4px;">${g.note}</div></div></div>` : "";
-  $("guidePanel").innerHTML = `<h3>📌 ${g.title}</h3><p>${g.note}</p>${metrics}`;
+  gp.innerHTML = `<h3>📌 ${g.title}</h3><p>${g.note}</p>${metrics}`;
 }
+
 const getStatus = item => statusMap[item.href]?.st || "未投递";
 const getNote = item => statusMap[item.href]?.note || "";
+
 function matchFilters(item){
   const kw = searchKw.toLowerCase();
   const text = `${item.name} ${item.dir} ${item.major} ${item.degree} ${item.school} ${catMap[item.cat]||""}`.toLowerCase();
   if (kw && !text.includes(kw)) return false;
   if (activeCat !== "all" && item.cat !== activeCat) return false;
-  const deg = $("fDegree").value;
+  const deg = $("fDegree")?.value || "all";
   if (deg === "bachelor" && !/本科|不限/.test(item.degree)) return false;
   if (deg === "master" && !/硕士|硕博/.test(item.degree)) return false;
-  const sch = $("fSchool").value;
+  const sch = $("fSchool")?.value || "all";
   if (sch === "friendly" && !/双非|公办|不限|广泛|较广|友好|对口/.test(item.school)) return false;
   if (sch === "elite" && !/985|211|重点|强校|目标校/.test(item.school)) return false;
-  const st = $("fStatus").value;
+  const st = $("fStatus")?.value || "all";
   if (st !== "all" && getStatus(item) !== st) return false;
   return true;
 }
   function renderStats(){
+  const sb = $("statsBar");
+  if (!sb) return;
   const counts = {"未投递":0,"已投递":0,"笔试":0,"面试":0,"Offer":0};
   companies.forEach(c => { const s = getStatus(c); counts[s] = (counts[s]||0) + 1; });
-  $("statsBar").innerHTML = `<span class="stat-chip">总入口 ${companies.length}</span><span class="stat-chip">已投递 ${counts["已投递"]}</span><span class="stat-chip">笔试 ${counts["笔试"]}</span><span class="stat-chip">面试 ${counts["面试"]}</span><span class="stat-chip">Offer ${counts["Offer"]}</span>`;
+  sb.innerHTML = `<span class="stat-chip">总入口 ${companies.length}</span><span class="stat-chip">已投递 ${counts["已投递"]}</span><span class="stat-chip">笔试 ${counts["笔试"]}</span><span class="stat-chip">面试 ${counts["面试"]}</span><span class="stat-chip">Offer ${counts["Offer"]}</span>`;
 }
+
 function renderCards(){
   const grid = $("cardGrid");
+  if (!grid) return;
   grid.innerHTML = "";
   const list = companies.filter(matchFilters);
-  $("currentTitle").textContent = catMap[activeCat] || "全部入口";
-  $("currentCount").textContent = `共 ${list.length} 个入口`;
-  $("emptyState").style.display = list.length ? "none" : "block";
+  if ($("currentTitle")) $("currentTitle").textContent = catMap[activeCat] || "全部入口";
+  if ($("currentCount")) $("currentCount").textContent = `共 ${list.length} 个入口`;
+  if ($("emptyState")) $("emptyState").style.display = list.length ? "none" : "block";
   list.forEach(item => {
     const st = getStatus(item), stIdx = STATUS_LIST.indexOf(st), note = getNote(item);
     const a = document.createElement("a");
@@ -200,8 +251,9 @@ function renderCards(){
     };
   });
 }
+
 function renderAll(){ renderGuide(); renderStats(); renderCards(); }
-    $("exportCsv").onclick = () => {
+    if ($("exportCsv")) $("exportCsv").onclick = () => {
     const rows = [["分类","企业名称","岗位方向","适合专业","学历要求","院校友好度","官网链接","投递状态","备注","更新时间"]];
     companies.forEach(c => {
       const rec = statusMap[c.href] || {};
@@ -212,12 +264,14 @@ function renderAll(){ renderGuide(); renderStats(); renderCards(); }
     a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"}));
     a.download = "校招投递记录.csv"; a.click();
   };
-  $("resetStatus").onclick = () => {
+
+  if ($("resetStatus")) $("resetStatus").onclick = () => {
     if (!confirm("确定清空所有投递状态与备注？")) return;
     statusMap = {}; saveStatus(); renderAll();
   };
-  $("importBtn").onclick = () => $("importFile").click();
-  $("importFile").onchange = e => {
+
+  if ($("importBtn")) $("importBtn").onclick = () => $("importFile")?.click();
+  if ($("importFile")) $("importFile").onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     const reader = new FileReader();
     reader.onload = () => {
@@ -238,9 +292,15 @@ function renderAll(){ renderGuide(); renderStats(); renderCards(); }
     };
     reader.readAsText(f); e.target.value = "";
   };
-  $("searchInput").addEventListener("input", e => { searchKw = e.target.value.trim(); renderCards(); });
-  ["fDegree","fSchool","fStatus"].forEach(id => $(id).addEventListener("change", renderCards));
-  renderSidebar(); renderAll();
+
+  if ($("searchInput")) $("searchInput").addEventListener("input", e => { searchKw = e.target.value.trim(); renderCards(); });
+  ["fDegree","fSchool","fStatus"].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener("change", renderCards);
+  });
+
+  renderSidebar();
+  renderAll();
 })();
 </script>
 <script src="./ai-widget.js"></script>
