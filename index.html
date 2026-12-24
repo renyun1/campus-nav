@@ -126,7 +126,34 @@
 <footer>
   提示：校招时间线、院校比例与岗位要求为近年公开信息整理，仅供参考，请以各企业当年官网公告为准。仅通过官网/官方平台投递，凡要求交纳培训费、押金、内推费或办理培训贷的，请立即停止并核实。
 </footer>
-<script src="./data.js"></script>
+<script>
+(function(){
+  let main = document.querySelector("main");
+  if (!main) { main = document.createElement("main"); document.body.appendChild(main); }
+  let box = document.querySelector(".filters");
+  if (!box) { box = document.createElement("div"); box.className = "filters"; main.prepend(box); }
+  const addSel = (id, html) => {
+    if (!document.getElementById(id)) {
+      const s = document.createElement("select"); s.id = id; s.innerHTML = html; box.appendChild(s);
+    }
+  };
+  addSel("fDegree", '<option value="all">学历：全部</option><option value="bachelor">本科可投</option><option value="master">硕士/硕博</option>');
+  addSel("fSchool", '<option value="all">院校：全部</option><option value="friendly">双非/公办友好</option><option value="elite">985/211重点</option>');
+  addSel("fStatus", '<option value="all">状态：全部</option><option value="未投递">未投递</option><option value="已投递">已投递</option><option value="笔试">笔试</option><option value="面试">面试</option><option value="Offer">Offer</option>');
+  const divs = {statsBar:"stats", guidePanel:"guide-panel", cardGrid:"grid", emptyState:"empty"};
+  Object.entries(divs).forEach(([id, cls]) => {
+    if (!document.getElementById(id)) {
+      const d = document.createElement("div"); d.id = id; d.className = cls; main.appendChild(d);
+    }
+  });
+  ["currentTitle","currentCount"].forEach(id => {
+    if (!document.getElementById(id)) {
+      const d = document.createElement("div"); d.id = id; main.appendChild(d);
+    }
+  });
+})();
+</script>
+  <script src="./data.js"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
