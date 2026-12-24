@@ -159,10 +159,10 @@
   const $ = id => document.getElementById(id);
   const RAW = window.CAMPUS_DATA || { cats: [], list: [] };
   const catMap = Object.fromEntries(RAW.cats.map(c => [c.key, c.name]));
-  const companies = RAW.list.map((r, i) => ({
-    id:i, cat:r[0], name:r[1], dir:r[2], major:r[3], degree:r[4], school:r[5], href:r[6],
-    host:r[6].replace(/^https?:\/\//,"").split("/")[0]
-  }));
+  const companies = (RAW.list || []).filter(r => Array.isArray(r) && r.length >= 7).map((r, i) => ({
+  id:i, cat:r[0], name:r[1], dir:r[2], major:r[3], degree:r[4], school:r[5], href:r[6],
+  host:String(r[6] || "").replace(/^https?:\/\//,"").split("/")[0]
+}));
 
   const GUIDES = {
     all:{title:"校招通用指南",time:"互联网7-10月；央企国企9-11月；银行9-12月；春招次年3-4月补录。",school:"不同行业门槛差异大，先选赛道再看院校。",degree:"本科与硕士均有通道，研发/管培硕士占比高。",m:[30,50,20],lbl:["985/211约30%","公办/双非约50%","其他约20%"],note:"顶部搜索框可直接输入专业名称跨分类查找。"},
