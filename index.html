@@ -321,9 +321,7 @@ function renderAll(){ renderGuide(); renderStats(); renderCards(); }
   };
 
   if ($("searchInput")) $("searchInput").addEventListener("input", e => { searchKw = e.target.value.trim(); renderCards(); });
-  ["fDegree","fSchool","fStatus"].forEach(id => {
-    const el = $(id);
-    if (el) el.addEventListener("change", renderCards);
+ ["fDegree","fSchool","fStatus"].forEach(id => { const el = $(id); if (el) el.addEventListener("change", renderCards); 
   });
 
   renderSidebar();
