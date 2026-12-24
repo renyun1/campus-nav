@@ -856,6 +856,170 @@
   }
 })();
 </script>
+  <script>
+(function(){
+  const EXTRA_CATS = {
+    law:      "法学 / 律所 / 合规",
+    tourism:  "旅游 / 酒店 / 文旅",
+    auto:     "新能源 / 车企",
+    semi:     "半导体 / 集成电路 / 电子",
+    telecom:  "通信 / 运营商 / 电网",
+    game:     "游戏 / 动漫 / 数字内容",
+    chem:     "化工 / 材料 / 新能源材料",
+    water:    "水利 / 电力 / 能源",
+    aero:     "航空航天 / 民航 / 军工",
+    museum:   "文博 / 考古 / 博物馆",
+    estate:   "地产 / 建筑 / 工程"
+  };
+
+  const sidebar = document.getElementById("sidebar");
+  const cardGrid = document.getElementById("cardGrid");
+  if (!sidebar || !cardGrid) return;
+
+  Object.entries(EXTRA_CATS).forEach(([key, name]) => {
+    if (!sidebar.querySelector(`[data-cat="${key}"]`)) {
+      sidebar.insertAdjacentHTML("beforeend",
+        `<button class="cat-btn" data-cat="${key}">${name} <span class="badge" id="count-${key}">0</span></button>`
+      );
+    }
+  });
+
+  const EXTRA_COMPANIES = [
+    // 法学 / 律所 / 合规
+    { cat:"law", name:"比亚迪（法学类）", note:"法学类、外国语言文学、工商管理、新闻传播、设计学", href:"https://job.byd.com/portal/pc/#/school/schoolSangfor" },
+    { cat:"law", name:"京东方科技集团（职能类）", note:"法学、会计学、职能支持", href:"https://campus.boe.com/" },
+    { cat:"law", name:"中建八局第二建设有限公司", note:"法务、工程管理、土木、职能类", href:"https://2b.cscec8b.com.cn/" },
+    { cat:"law", name:"安东油田服务集团", note:"法律、人力资源、供应链、语言类（阿语/法语/俄语/印尼语/英语）", href:"https://www.antonoil.com/" },
+
+    // 旅游 / 酒店 / 文旅
+    { cat:"tourism", name:"中国旅游集团（央企）", note:"旅游管理、工商管理、法学、文史哲、艺术学、计算机", href:"https://ctg.zhaopin.com/" },
+    { cat:"tourism", name:"四川省旅游投资集团", note:"旅游管理、酒店管理、文旅运营、职能类", href:"https://www.scsltjt.com/" },
+
+    // 新能源 / 车企
+    { cat:"auto", name:"比亚迪（本硕博）", note:"机械、计算机、电气、法学、外语、工商管理、新闻传播、设计", href:"https://job.byd.com/" },
+    { cat:"auto", name:"蔚来（区域公司）", note:"销售顾问、交付运营、空间运营、售后服务 · 专业不限", href:"https://www.nio.com/careers" },
+    { cat:"auto", name:"小鹏汽车（营销服）", note:"专业不限 · 市场营销、工商管理、旅游管理、心理学优先", href:"https://xiaopeng.jobs.feishu.cn/campus/" },
+    { cat:"auto", name:"北汽新能源", note:"机械、车辆、自动化、电气、市场营销、会计学、新媒体", href:"https://www.bjev.com.cn/" },
+    { cat:"auto", name:"凯翼汽车", note:"计算机、人工智能、车辆、机械、材料、能源动力", href:"https://www.kaiyihome.com/" },
+
+    // 半导体 / 集成电路 / 电子
+    { cat:"semi", name:"中芯国际", note:"工艺工程、智能制造、质量管理、职能支持 · 本科起", href:"https://smics.zhiye.com/campus" },
+    { cat:"semi", name:"长江存储", note:"芯片设计、生产制造、封装测试、系统解决方案", href:"https://ymtc.zhiye.com/" },
+    { cat:"semi", name:"北方集成电路技术创新中心", note:"集成电路、微电子、材料、物理、化学 · 本科及以上", href:"https://campus.51job.com/STIC2026" },
+    { cat:"semi", name:"乐鑫科技", note:"ATE开发、IC设计、嵌入式 · 电子信息类本科起", href:"https://www.espressif.com/zh-hans/company/careers" },
+
+    // 通信 / 运营商 / 电网
+    { cat:"telecom", name:"中国移动", note:"通信、计算机、数学、统计学、经济学、公共管理", href:"https://job.10086.cn" },
+    { cat:"telecom", name:"中国联通（北京）", note:"计算机类、通信、电子信息 · 本科及以上", href:"https://bjlt2026.zhaopin.com/" },
+    { cat:"telecom", name:"中国电信", note:"通信、计算机、电子信息、自动化、数学、统计学", href:"http://www.chinatelecom.com.cn/zp/" },
+    { cat:"telecom", name:"国家电网", note:"电气工程、水利水电、能源动力、会计学、档案学", href:"https://zhaopin.sgcc.com.cn/" },
+
+    // 游戏 / 动漫 / 数字内容
+    { cat:"game", name:"米哈游", note:"游戏策划、程序、美术、运营、平台职能 · 专业不限岗位多", href:"https://campus.mihoyo.com/" },
+    { cat:"game", name:"诗悦网络", note:"美术学类、设计学类、游戏研发、发行", href:"https://campus.shiyue.com/" },
+    { cat:"game", name:"搜狐畅游", note:"游戏策划、美术、技术、运营", href:"https://campus.cyou.com/" },
+
+    // 化工 / 材料 / 新能源材料
+    { cat:"chem", name:"华友钴业", note:"材料类、化工类、化学、应用化学 · 本科以上 · 招500人", href:"https://huayou.zhiye.com/" },
+    { cat:"chem", name:"宁德时代", note:"电化学、材料、化工、电气、机械、自动化 · 本科起", href:"https://catl.zhiye.com/" },
+    { cat:"chem", name:"三棵树", note:"材料、高分子、化工、化学", href:"https://www.3treesgroup.com/" },
+    { cat:"chem", name:"邦普循环", note:"不限专业 · 本科及以上 · 电池循环利用", href:"https://www.brunp.com.cn/" },
+
+    // 水利 / 电力 / 能源
+    { cat:"water", name:"雅砻江流域水电", note:"电气、自动化、能源与动力、计算机、通信、控制", href:"https://www.ylhdc.com.cn/" },
+    { cat:"water", name:"中国电建贵阳院", note:"水利水电、电气、土木、测绘、英语六级", href:"https://www.ghidri.com.cn/" },
+    { cat:"water", name:"中铁水利设计", note:"水利水电工程、电气工程及其自动化", href:"https://www.crssdi.com/" },
+    { cat:"water", name:"中核汇能", note:"风电、光伏、水电、储能、电气、能源动力", href:"https://www.cnnchn.com.cn/" },
+
+    // 航空航天 / 民航 / 军工
+    { cat:"aero", name:"东方航空技术", note:"飞机维修工程师 · 航空类、交通运输、机械、自动化、材料 · 本科起", href:"http://job.ceair.com" },
+    { cat:"aero", name:"中国航发南方工业", note:"航空航天类、机械、材料、电气、电子信息 · 本科起", href:"https://nfgy.zhiye.com/" },
+    { cat:"aero", name:"中国航发动力", note:"航空发动机、机械、材料、电气、自动化 · 本科起", href:"https://xaec.zhiye.com" },
+    { cat:"aero", name:"飞亚达（航空工业）", note:"研发技术、运营管理 · 本科及以上", href:"https://www.fiyta.com.cn/" },
+
+    // 文博 / 考古 / 博物馆
+    { cat:"museum", name:"国家文物局考古研究中心", note:"考古学、文物与博物馆学、历史学、科技考古", href:"http://www.uch-china.com/" },
+    { cat:"museum", name:"恭王府博物馆", note:"数字技术、法务、资产管理、人力资源 · 应届生公开招聘", href:"http://xyzp.51job.com/gwf2026" },
+    { cat:"museum", name:"四川省文物考古研究院", note:"考古、文博、文物保护、石窟寺保护", href:"https://www.scpta.com.cn/" },
+
+    // 地产 / 建筑 / 工程
+    { cat:"estate", name:"北京建工集团", note:"土木、结构、工程管理、工程造价、测绘、安全工程", href:"https://www.bcegc.com/" },
+    { cat:"estate", name:"太古地产（商业地产人才计划）", note:"土建、机电、建筑学、结构工程 · 本科及以上", href:"https://www.swireproperties.com/zh-cn/careers/" },
+    { cat:"estate", name:"中建深圳装饰", note:"土木、建筑、智能建造、工程管理、工程造价、安全工程", href:"https://www.cscecszs.com.cn/" },
+    { cat:"estate", name:"中建一局建设发展", note:"土木、智能建造、工程管理、电气、给排水、安全工程", href:"http://www.chinaonebuild.com/" }
+  ];
+
+  const added = [];
+  EXTRA_COMPANIES.forEach(item => {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.dataset.cat = item.cat;
+    a.dataset.major = item.note;
+    a.href = item.href;
+    a.target = "_blank";
+    const host = item.href.replace(/^https?:\/\//, "").split("/")[0];
+    a.innerHTML = `<div class="name">${item.name}</div><div class="note">${item.note}</div><span class="url">${host}</span>`;
+    cardGrid.appendChild(a);
+    added.push(a);
+  });
+
+  // 给所有卡片统一补专业标签（包括之前未标记的）
+  document.querySelectorAll("#cardGrid a.card").forEach(card => {
+    if (card.querySelector(".major-tag")) return;
+    const major = card.dataset.major || card.querySelector(".note")?.textContent || "";
+    if (!major) return;
+    const span = document.createElement("span");
+    span.className = "major-tag";
+    span.textContent = "适合专业：" + major.slice(0, 50);
+    span.style.cssText = "display:block;margin-top:6px;font-size:11px;color:#2563eb;background:#eff6ff;padding:2px 8px;border-radius:6px;";
+    card.appendChild(span);
+  });
+
+  // 更新角标
+  const allBadge = document.getElementById("count-all");
+  if (allBadge) allBadge.textContent = document.querySelectorAll("#cardGrid a.card").length;
+  Object.keys(EXTRA_CATS).forEach(k => {
+    const badge = document.getElementById("count-" + k);
+    if (badge) badge.textContent = document.querySelectorAll(`#cardGrid a.card[data-cat="${k}"]`).length;
+  });
+
+  // 兼容现有分类筛选 + 搜索
+  function refreshView() {
+    const activeBtn = document.querySelector(".cat-btn.active");
+    const cat = activeBtn?.dataset.cat || "all";
+    const kw = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll("#cardGrid a.card").forEach(card => {
+      const catOk = cat === "all" || card.dataset.cat === cat;
+      const text = (card.innerText + " " + (card.dataset.major || "")).toLowerCase();
+      const kwOk = !kw || text.includes(kw);
+      const show = catOk && kwOk;
+      card.style.display = show ? "block" : "none";
+      if (show) visible++;
+    });
+    const cTitle = document.getElementById("currentTitle");
+    if (cTitle) cTitle.textContent = activeBtn ? activeBtn.textContent.replace(/\d+$/, "").trim() : "全部入口";
+    const cCount = document.getElementById("currentCount");
+    if (cCount) cCount.textContent = `共 ${visible} 个入口`;
+  }
+
+  sidebar.querySelectorAll(".cat-btn").forEach(btn => {
+    if (btn.dataset.extBound) return;
+    btn.dataset.extBound = "1";
+    btn.addEventListener("click", () => {
+      sidebar.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      refreshView();
+    });
+  });
+
+  const search = document.getElementById("searchInput");
+  if (search && !search.dataset.extBound) {
+    search.dataset.extBound = "1";
+    search.addEventListener("input", refreshView);
+  }
+})();
+</script>
 </body>
 </html>
 <script src="./ai-widget.js"></script>
