@@ -717,6 +717,145 @@
   if (smeBadge) smeBadge.textContent = smeCount;
 })();
 </script>
+  <script>
+(function(){
+  // ===== 1. 定义新分类 =====
+  const NEW_CATS = {
+    lang:    "英语 / 翻译 / 外语",
+    geo_bio: "地理 / 生物 / 环境 / 农林",
+    acc:     "会计 / 审计 / 财务",
+    sport:   "体育 / 运动 / 赛事",
+    fmcg:    "快消 / 零售 / 物流 / 综合"
+  };
+
+  const sidebar = document.getElementById("sidebar");
+  const cardGrid = document.getElementById("cardGrid");
+  if (!sidebar || !cardGrid) return;
+
+  // ===== 2. 注入新分类按钮 =====
+  Object.entries(NEW_CATS).forEach(([key, name]) => {
+    if (!sidebar.querySelector(`[data-cat="${key}"]`)) {
+      sidebar.insertAdjacentHTML("beforeend",
+        `<button class="cat-btn" data-cat="${key}">${name} <span class="badge" id="count-${key}">0</span></button>`
+      );
+    }
+  });
+
+  // ===== 3. 新企业数据（含适合专业标签） =====
+  const NEW_COMPANIES = [
+    // 英语 / 翻译 / 外语
+    { cat:"lang", name:"外研社（外语教学与研究出版社）", note:"英语、翻译、国际中文教育", href:"https://www.fltrp.com/recruit" },
+    { cat:"lang", name:"中交一公局集团（海外分公司）", note:"英语、翻译、外国语言文学", href:"https://job.ccccltd.cn" },
+    { cat:"lang", name:"中冶东方工程技术有限公司", note:"英语笔译/口译、外国语言文学", href:"https://recruit.mcc.com.cn" },
+    { cat:"lang", name:"山东电工电气集团", note:"英语、商务英语、外语类", href:"https://campus.sdeeg.com" },
+    { cat:"lang", name:"国轩高科", note:"英语、德语、西班牙语、法语等语言类", href:"https://gotion.zhiye.com/campus" },
+    { cat:"lang", name:"雀巢（中国）", note:"英语、新闻传播、翻译、国际商务", href:"https://www.nestle.com.cn/jobs" },
+    { cat:"lang", name:"山东能源集团", note:"英语、外语类、计算机", href:"https://zhaopin.shandong-energy.com/recruit" },
+
+    // 地理 / 生物 / 环境 / 农林
+    { cat:"geo_bio", name:"北京镜朗生态科技", note:"生态学、地理信息科学、园林、环境工程", href:"http://mp.weixin.qq.com/s?__biz=MzU0NjkwOTU2OA==&mid=2247583013&idx=3&sn=275329a3155b3806f3563becd077c91b" },
+    { cat:"geo_bio", name:"中国电建集团", note:"地理科学类、生物科学类、地质类、环境类", href:"https://zhaopin.powerchina.cn/index" },
+    { cat:"geo_bio", name:"深圳诺普信作物科学", note:"农学、生物、植保、人文社科、外语", href:"https://noposion.zhiye.com/" },
+
+    // 会计 / 审计 / 财务
+    { cat:"acc", name:"普华永道（PwC）", note:"审计、税务、咨询 · 不限专业", href:"https://www.pwccn.com/zh/careers.html" },
+    { cat:"acc", name:"安永（EY）", note:"审计、税务、咨询 · 财会金融管理优先", href:"https://careers.ey.com.cn/#/" },
+    { cat:"acc", name:"德勤（Deloitte）", note:"审计、税务、咨询 · 不限专业", href:"https://www.deloitte.com/cn/zh/careers.html" },
+    { cat:"acc", name:"立信会计师事务所", note:"审计员 · 会计审计优先 · 本科180人", href:"https://bdochina.zhiye.com/campus" },
+
+    // 体育 / 运动 / 赛事
+    { cat:"sport", name:"中乔体育", note:"体育用品 · 不限专业 · 本科", href:"https://job.ncss.cn/student/m/jobs/LpJxqj1fpmbgiBqWJxGwk2/detail.html" },
+    { cat:"sport", name:"韶音科技", note:"赛事&运动合作专员 · 体育管理/市场营销优先", href:"https://hr.shokz.com.cn" },
+    { cat:"sport", name:"北京康比特体育科技", note:"体育学类、食品科学、工商管理、生物学", href:"https://24365.beijing.smartedu.cn/" },
+    { cat:"sport", name:"凯乐石（KAILAS）", note:"户外运动品牌 · 本科及以上", href:"https://www.kailas.com.cn/" },
+
+    // 快消 / 零售 / 物流 / 综合
+    { cat:"fmcg", name:"农夫山泉", note:"市场营销、生产运营、食品科学", href:"https://www.nongfuspring.com/" },
+    { cat:"fmcg", name:"康师傅", note:"生产制造、市场营销 · 食品饮料", href:"https://www.masterkong.com.cn/" },
+    { cat:"fmcg", name:"达能亚太", note:"食品饮料 · 市场、供应链、职能", href:"https://www.danone.com.cn/" },
+    { cat:"fmcg", name:"华润万象生活", note:"物业管理、商业运营、城市空间", href:"https://www.crmixc.com/" },
+    { cat:"fmcg", name:"顺丰速运", note:"物流、供应链、市场、职能", href:"https://hr.sf-express.com/" }
+  ];
+
+  // ===== 4. 注入企业卡片 =====
+  const added = [];
+  NEW_COMPANIES.forEach(item => {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.dataset.cat = item.cat;
+    a.href = item.href;
+    a.target = "_blank";
+    a.dataset.major = item.note;
+    const host = item.href.replace(/^https?:\/\//,"").split("/")[0];
+    a.innerHTML = `<div class="name">${item.name}</div><div class="note">${item.note}</div><span class="url">${host}</span>`;
+    cardGrid.appendChild(a);
+    added.push(a);
+  });
+
+  // ===== 5. 给所有卡片统一加“适合专业”标签 =====
+  document.querySelectorAll("#cardGrid a.card").forEach(card => {
+    if (card.querySelector(".major-tag")) return;
+    const major = card.dataset.major || card.querySelector(".note")?.textContent || "";
+    if (!major) return;
+    const span = document.createElement("span");
+    span.className = "major-tag";
+    span.textContent = "适合专业：" + major.slice(0, 40);
+    span.style.cssText = "display:block;margin-top:6px;font-size:11px;color:#2563eb;background:#eff6ff;padding:2px 8px;border-radius:6px;";
+    card.appendChild(span);
+  });
+
+  // ===== 6. 更新数量角标 =====
+  const allCards = document.querySelectorAll("#cardGrid a.card");
+  const allBadge = document.getElementById("count-all");
+  if (allBadge) allBadge.textContent = allCards.length;
+  Object.keys(NEW_CATS).forEach(k => {
+    const badge = document.getElementById("count-" + k);
+    if (badge) badge.textContent = document.querySelectorAll(`#cardGrid a.card[data-cat="${k}"]`).length;
+  });
+
+  // ===== 7. 让新分类可点击筛选 =====
+  sidebar.querySelectorAll(".cat-btn").forEach(btn => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = "1";
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const cat = btn.dataset.cat;
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll("#cardGrid a.card").forEach(card => {
+        const catOk = cat === "all" || card.dataset.cat === cat;
+        const text = (card.innerText + " " + (card.dataset.major||"")).toLowerCase();
+        const kwOk = !kw || text.includes(kw);
+        const show = catOk && kwOk;
+        card.style.display = show ? "block" : "none";
+        if (show) visible++;
+      });
+      document.getElementById("currentTitle").textContent = btn.textContent.replace(/\d+$/,"").trim();
+      document.getElementById("currentCount").textContent = `共 ${visible} 个入口`;
+    });
+  });
+
+  // ===== 8. 让搜索支持专业名称 =====
+  const search = document.getElementById("searchInput");
+  if (search && !search.dataset.majorBound) {
+    search.dataset.majorBound = "1";
+    search.addEventListener("input", () => {
+      const kw = search.value.trim().toLowerCase();
+      let visible = 0;
+      const activeCat = document.querySelector(".cat-btn.active")?.dataset.cat || "all";
+      document.querySelectorAll("#cardGrid a.card").forEach(card => {
+        const catOk = activeCat === "all" || card.dataset.cat === activeCat;
+        const text = (card.innerText + " " + (card.dataset.major||"")).toLowerCase();
+        const show = catOk && (!kw || text.includes(kw));
+        card.style.display = show ? "block" : "none";
+        if (show) visible++;
+      });
+      document.getElementById("currentCount").textContent = `共 ${visible} 个入口`;
+    });
+  }
+})();
+</script>
 </body>
 </html>
 <script src="./ai-widget.js"></script>
